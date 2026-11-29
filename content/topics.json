@@ -285,6 +285,16 @@
       "status": "todo"
     },
     {
+      "slug": "dns-hoat-dong",
+      "space": "networking",
+      "lang": "vi",
+      "name": "DNS hoạt động thế nào",
+      "nameEn": "How DNS works",
+      "tech": true,
+      "brief": "Hành tinh thứ ba của Space Networking, Space công khai chưa có mục nào đang chờ. Gợi ý 3 bài: đường đi của một truy vấn DNS (stub resolver, recursive resolver, root, TLD, authoritative), bộ nhớ đệm và TTL, vì sao đổi bản ghi mà nơi khác chưa thấy, nối tới \"resolvectl và DNS trên Ubuntu: máy bạn tra tên miền như thế nào\"; các loại bản ghi hay dùng (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA) và lỗi cấu hình hay gặp (CNAME ở đỉnh tên miền, thiếu dấu chấm cuối, bản ghi TXT bị tách), nối tới \"SPF, DKIM và DMARC: ba bản ghi DNS chứng minh thư gửi từ tên miền của bạn\" và \"Cấp và gia hạn chứng chỉ Let's Encrypt tự động bằng certbot và ACME trên Ubuntu 24.04\" (CAA, thử thách DNS-01); gỡ lỗi bằng dig (dig +trace, @máy chủ, +short, đọc phần ANSWER/AUTHORITY), so sánh kết quả giữa resolver và authoritative, giới thiệu ngắn DNSSEC và DNS over HTTPS. Không lặp lại cấu hình systemd-resolved hay resolvectl đã có. Đối chiếu RFC 1034/1035 và tài liệu chính thức của BIND hoặc dig, ghi rõ phiên bản đã thử.",
+      "status": "todo"
+    },
+    {
       "slug": "truy-vet-opentelemetry",
       "space": "observability",
       "lang": "vi",
