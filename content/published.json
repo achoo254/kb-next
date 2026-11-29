@@ -233,6 +233,12 @@
       "space": "marketing-ky-thuat",
       "collectionId": "38fa75df-5f9d-43cd-ba3d-08a5e293462f",
       "at": "2026-11-28T14:38:03.851Z"
+    },
+    {
+      "slug": "dia-tren-linux",
+      "space": "linux",
+      "collectionId": "944f0156-14ac-4451-a52c-3b2ee5b5512b",
+      "at": "2026-11-29T08:38:07.479Z"
     }
   ],
   "posts": [
@@ -1484,6 +1490,36 @@
       "en": {
         "id": "31f4659a-2e72-4485-9719-8638b5526b23",
         "title": "Five public data sources for seeing what engineers care about"
+      }
+    },
+    {
+      "slug": "dia-tren-linux/fstab-gan-o-khi-khoi-dong-an-toan",
+      "id": "edf8fa20-3963-4249-9b86-9d01362f47c4",
+      "title": "fstab trên Ubuntu 24.04: gắn ổ khi khởi động an toàn bằng UUID và nofail",
+      "at": "2026-11-29T08:38:07.818Z",
+      "en": {
+        "id": "a6a20762-fbad-463a-bf5f-f157c592a977",
+        "title": "fstab on Ubuntu 24.04: mounting disks safely at boot with UUID and nofail"
+      }
+    },
+    {
+      "slug": "dia-tren-linux/lvm-tao-va-mo-rong-volume-logic",
+      "id": "9c912855-8422-4a63-85ff-debc2f516494",
+      "title": "LVM trên Ubuntu 24.04: tạo volume logic và mở rộng ổ không cần gỡ gắn",
+      "at": "2026-11-29T08:38:11.373Z",
+      "en": {
+        "id": "bc7f5f77-6555-4648-975f-3ba1f2fee3f8",
+        "title": "LVM on Ubuntu 24.04: creating logical volumes and growing a disk online"
+      }
+    },
+    {
+      "slug": "dia-tren-linux/phan-vung-he-thong-tep-lsblk-parted-mkfs",
+      "id": "dd3c31c3-c1ae-4e0f-84b7-f6c2ca102152",
+      "title": "Phân vùng và hệ thống tệp trên Ubuntu 24.04: lsblk, parted và mkfs.ext4",
+      "at": "2026-11-29T08:38:12.028Z",
+      "en": {
+        "id": "55f274c5-f433-46b4-ab54-fb1dd6393957",
+        "title": "Partitions and file systems on Ubuntu 24.04: lsblk, parted and mkfs.ext4"
       }
     }
   ]
