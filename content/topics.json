@@ -282,7 +282,7 @@
       "nameEn": "Disks on Linux",
       "tech": true,
       "brief": "Gợi ý 3 bài: phân vùng và hệ thống tệp; LVM tạo và mở rộng ổ; fstab gắn ổ khi khởi động an toàn. Nối tới \"systemctl trên Ubuntu 24.04: bật, tắt, khởi động lại dịch vụ và xem trạng thái\" (kiểm tra dịch vụ sau khi gắn ổ) và \"Volume có tên và bind mount: dữ liệu sống ở đâu khi container bị xoá\" (dữ liệu Docker nằm trên ổ nào); lệnh thử trên Ubuntu 24.04, nhắc sao lưu trước khi đổi phân vùng.",
-      "status": "todo"
+      "status": "queued"
     },
     {
       "slug": "dns-hoat-dong",
