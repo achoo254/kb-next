@@ -285,23 +285,23 @@
       "status": "published"
     },
     {
-      "slug": "dns-hoat-dong",
-      "space": "networking",
+      "slug": "ceph-co-ban",
+      "space": "cloud",
       "lang": "vi",
-      "name": "DNS hoạt động thế nào",
-      "nameEn": "How DNS works",
+      "name": "Ceph cơ bản",
+      "nameEn": "Ceph basics",
       "tech": true,
-      "brief": "Hành tinh thứ ba của Space Networking, Space công khai chưa có mục nào đang chờ. Gợi ý 3 bài: đường đi của một truy vấn DNS (stub resolver, recursive resolver, root, TLD, authoritative), bộ nhớ đệm và TTL, vì sao đổi bản ghi mà nơi khác chưa thấy, nối tới \"resolvectl và DNS trên Ubuntu: máy bạn tra tên miền như thế nào\"; các loại bản ghi hay dùng (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA) và lỗi cấu hình hay gặp (CNAME ở đỉnh tên miền, thiếu dấu chấm cuối, bản ghi TXT bị tách), nối tới \"SPF, DKIM và DMARC: ba bản ghi DNS chứng minh thư gửi từ tên miền của bạn\" và \"Cấp và gia hạn chứng chỉ Let's Encrypt tự động bằng certbot và ACME trên Ubuntu 24.04\" (CAA, thử thách DNS-01); gỡ lỗi bằng dig (dig +trace, @máy chủ, +short, đọc phần ANSWER/AUTHORITY), so sánh kết quả giữa resolver và authoritative, giới thiệu ngắn DNSSEC và DNS over HTTPS. Không lặp lại cấu hình systemd-resolved hay resolvectl đã có. Đối chiếu RFC 1034/1035 và tài liệu chính thức của BIND hoặc dig, ghi rõ phiên bản đã thử.",
+      "brief": "Gợi ý 3 bài: kiến trúc Ceph (MON, OSD, MGR) và thuật toán CRUSH; ba kiểu lưu trữ RBD, CephFS, RGW; theo dõi sức khoẻ cụm và xử lý khi một OSD hỏng. Nối tới \"Object, bucket và key trong object storage: khác tập tin và thư mục ở chỗ nào\" và \"Ký yêu cầu S3, URL có chữ ký tạm và chính sách truy cập bucket\" (RGW nói giao thức S3, không lặp lại phần S3) và \"Cảnh báo với Prometheus và Alertmanager: metric khác log thế nào\" (module prometheus của MGR); ghi rõ bản phát hành Ceph, đối chiếu docs.ceph.com.",
       "status": "todo"
     },
     {
-      "slug": "truy-vet-opentelemetry",
-      "space": "observability",
+      "slug": "iso-27001-doi-chieu-tcvn-14423",
+      "space": "phap-ly-anm",
       "lang": "vi",
-      "name": "Truy vết phân tán với OpenTelemetry",
-      "nameEn": "Distributed tracing with OpenTelemetry",
+      "name": "ISO 27001 đối chiếu với TCVN 14423",
+      "nameEn": "Mapping ISO 27001 to TCVN 14423",
       "tech": true,
-      "brief": "Hành tinh thứ ba của Space Observability, hoàn thiện bộ ba metric, log, trace. Gợi ý 3 bài: trace, span, ngữ cảnh lan truyền (W3C traceparent) và khi nào truy vết trả lời được câu hỏi mà metric và log không trả lời được, nối tới \"Cảnh báo với Prometheus và Alertmanager: metric khác log thế nào\" và \"LogQL cơ bản và cảnh báo từ log: khi nào dùng metric thay vì log\"; gắn OpenTelemetry SDK vào một ứng dụng Node.js (tự động và thủ công) rồi gửi qua OpenTelemetry Collector (receiver, processor, exporter); lưu và xem trace bằng Grafana Tempo hoặc Jaeger, lấy mẫu (head và tail sampling) để giữ chi phí, nối trace với log qua trace_id, nối tới \"Gom log journald về Loki bằng Grafana Alloy: nhãn log đặt sao cho rẻ\". Không lặp lại cài Prometheus, PromQL hay LogQL. Đối chiếu tài liệu chính thức opentelemetry.io và grafana.com, ghi rõ phiên bản đã thử.",
+      "brief": "Gợi ý 3 bài: một hệ thống quản lý làm đúng ISO 27001 đáp ứng được những phần nào của TCVN 14423:2026 và Chỉ số 1964 (tài liệu hoá điều 7.5, đo lường điều 9.1, cải tiến điều 10) và phần nào còn thiếu; xây một bộ tài liệu dùng chung cho cả ba khung để không làm ba lần; lỗi hay gặp khi chuẩn bị bằng chứng. Nêu rõ bảng đối chiếu là phân tích của người viết, không phải văn bản chính thức. Chỉ giải thích văn bản, không tư vấn pháp lý cho trường hợp cụ thể; nêu số hiệu, ngày ban hành, số điều và đối chiếu với văn bản chính thức (cổng Chính phủ, Cơ sở dữ liệu quốc gia về văn bản pháp luật, VSQI) trước khi viết, ghi rõ tính đến tháng 11/2026; không trích nguyên văn dài; không nhắc bất kỳ công ty hay hệ thống cụ thể nào.",
       "status": "todo"
     },
     {
@@ -312,6 +312,16 @@
       "nameEn": "Automating with shell scripts",
       "tech": true,
       "brief": "Gợi ý 3 bài: bash an toàn (set -euo pipefail, trích dẫn biến); xử lý văn bản với grep, sed, awk, jq; cron và systemd timer cho việc chạy định kỳ. Nối tới \"systemd và unit file trên Ubuntu 24.04: dịch vụ được mô tả và khởi chạy như thế nào\" (timer cần một unit service đi kèm), \"journalctl: lọc log theo dịch vụ và theo thời gian trên Ubuntu 24.04\" (xem kết quả lần chạy định kỳ) và \"Pipeline CI/CD gồm những giai đoạn nào: build, test, deploy, artifact và cache\" (script dùng trong pipeline); không lặp lại cách viết unit file.",
+      "status": "todo"
+    },
+    {
+      "slug": "xu-ly-su-co-an-ninh-mang",
+      "space": "bao-mat",
+      "lang": "vi",
+      "name": "Xử lý sự cố an ninh mạng",
+      "nameEn": "Handling cybersecurity incidents",
+      "tech": true,
+      "brief": "Gợi ý 3 bài: các giai đoạn ứng phó (phát hiện, phân loại, ngăn chặn, khắc phục, rút kinh nghiệm) và vai trò từng người; thu thập và bảo quản bằng chứng, đọc nhật ký; nghĩa vụ thông báo sự cố theo quy định hiện hành và mẫu phiếu báo cáo. Viết chung, ví dụ lấy từ công cụ phổ biến; không nêu kho mã, quy trình, sự cố hay hệ thống của công ty nào.",
       "status": "todo"
     },
     {
@@ -335,13 +345,13 @@
       "status": "todo"
     },
     {
-      "slug": "xu-ly-su-co-an-ninh-mang",
-      "space": "bao-mat",
+      "slug": "insight-nguoi-dung-ky-thuat",
+      "space": "marketing-ky-thuat",
       "lang": "vi",
-      "name": "Xử lý sự cố an ninh mạng",
-      "nameEn": "Handling cybersecurity incidents",
+      "name": "Insight từ người dùng kỹ thuật",
+      "nameEn": "User insight for technical products",
       "tech": true,
-      "brief": "Gợi ý 3 bài: các giai đoạn ứng phó (phát hiện, phân loại, ngăn chặn, khắc phục, rút kinh nghiệm) và vai trò từng người; thu thập và bảo quản bằng chứng, đọc nhật ký; nghĩa vụ thông báo sự cố theo quy định hiện hành và mẫu phiếu báo cáo. Viết chung, ví dụ lấy từ công cụ phổ biến; không nêu kho mã, quy trình, sự cố hay hệ thống của công ty nào.",
+      "brief": "Gợi ý 3 bài: phỏng vấn người dùng kỹ thuật hỏi gì và tránh hỏi gì; lấy insight từ dữ liệu có sẵn (câu hỏi hỗ trợ, tìm kiếm trong tài liệu, phản hồi, nhật ký sử dụng ẩn danh); phân nhóm nhu cầu bằng jobs-to-be-done và ưu tiên. Không nêu số liệu người dùng thật của bất kỳ công ty nào.",
       "status": "todo"
     },
     {
@@ -355,16 +365,6 @@
       "status": "todo"
     },
     {
-      "slug": "insight-nguoi-dung-ky-thuat",
-      "space": "marketing-ky-thuat",
-      "lang": "vi",
-      "name": "Insight từ người dùng kỹ thuật",
-      "nameEn": "User insight for technical products",
-      "tech": true,
-      "brief": "Gợi ý 3 bài: phỏng vấn người dùng kỹ thuật hỏi gì và tránh hỏi gì; lấy insight từ dữ liệu có sẵn (câu hỏi hỗ trợ, tìm kiếm trong tài liệu, phản hồi, nhật ký sử dụng ẩn danh); phân nhóm nhu cầu bằng jobs-to-be-done và ưu tiên. Không nêu số liệu người dùng thật của bất kỳ công ty nào.",
-      "status": "todo"
-    },
-    {
       "slug": "zimbra-quan-tri",
       "space": "email",
       "lang": "vi",
@@ -375,23 +375,13 @@
       "status": "todo"
     },
     {
-      "slug": "ceph-co-ban",
-      "space": "cloud",
+      "slug": "dns-hoat-dong",
+      "space": "networking",
       "lang": "vi",
-      "name": "Ceph cơ bản",
-      "nameEn": "Ceph basics",
+      "name": "DNS hoạt động thế nào",
+      "nameEn": "How DNS works",
       "tech": true,
-      "brief": "Gợi ý 3 bài: kiến trúc Ceph (MON, OSD, MGR) và thuật toán CRUSH; ba kiểu lưu trữ RBD, CephFS, RGW; theo dõi sức khoẻ cụm và xử lý khi một OSD hỏng. Nối tới \"Object, bucket và key trong object storage: khác tập tin và thư mục ở chỗ nào\" và \"Ký yêu cầu S3, URL có chữ ký tạm và chính sách truy cập bucket\" (RGW nói giao thức S3, không lặp lại phần S3) và \"Cảnh báo với Prometheus và Alertmanager: metric khác log thế nào\" (module prometheus của MGR); ghi rõ bản phát hành Ceph, đối chiếu docs.ceph.com.",
-      "status": "todo"
-    },
-    {
-      "slug": "iso-27001-doi-chieu-tcvn-14423",
-      "space": "phap-ly-anm",
-      "lang": "vi",
-      "name": "ISO 27001 đối chiếu với TCVN 14423",
-      "nameEn": "Mapping ISO 27001 to TCVN 14423",
-      "tech": true,
-      "brief": "Gợi ý 3 bài: một hệ thống quản lý làm đúng ISO 27001 đáp ứng được những phần nào của TCVN 14423:2026 và Chỉ số 1964 (tài liệu hoá điều 7.5, đo lường điều 9.1, cải tiến điều 10) và phần nào còn thiếu; xây một bộ tài liệu dùng chung cho cả ba khung để không làm ba lần; lỗi hay gặp khi chuẩn bị bằng chứng. Nêu rõ bảng đối chiếu là phân tích của người viết, không phải văn bản chính thức. Chỉ giải thích văn bản, không tư vấn pháp lý cho trường hợp cụ thể; nêu số hiệu, ngày ban hành, số điều và đối chiếu với văn bản chính thức (cổng Chính phủ, Cơ sở dữ liệu quốc gia về văn bản pháp luật, VSQI) trước khi viết, ghi rõ tính đến tháng 11/2026; không trích nguyên văn dài; không nhắc bất kỳ công ty hay hệ thống cụ thể nào.",
+      "brief": "Hành tinh thứ ba của Space Networking, Space công khai chưa có mục nào đang chờ. Gợi ý 3 bài: đường đi của một truy vấn DNS (stub resolver, recursive resolver, root, TLD, authoritative), bộ nhớ đệm và TTL, vì sao đổi bản ghi mà nơi khác chưa thấy, nối tới \"resolvectl và DNS trên Ubuntu: máy bạn tra tên miền như thế nào\"; các loại bản ghi hay dùng (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA) và lỗi cấu hình hay gặp (CNAME ở đỉnh tên miền, thiếu dấu chấm cuối, bản ghi TXT bị tách), nối tới \"SPF, DKIM và DMARC: ba bản ghi DNS chứng minh thư gửi từ tên miền của bạn\" và \"Cấp và gia hạn chứng chỉ Let's Encrypt tự động bằng certbot và ACME trên Ubuntu 24.04\" (CAA, thử thách DNS-01); gỡ lỗi bằng dig (dig +trace, @máy chủ, +short, đọc phần ANSWER/AUTHORITY), so sánh kết quả giữa resolver và authoritative, giới thiệu ngắn DNSSEC và DNS over HTTPS. Không lặp lại cấu hình systemd-resolved hay resolvectl đã có. Đối chiếu RFC 1034/1035 và tài liệu chính thức của BIND hoặc dig, ghi rõ phiên bản đã thử.",
       "status": "todo"
     },
     {
@@ -402,6 +392,16 @@
       "nameEn": "Linux firewalls",
       "tech": true,
       "brief": "Gợi ý 3 bài: nguyên lý lọc gói tin (trạng thái kết nối, chain, policy); ufw cho người mới; nftables và iptables khác nhau thế nào, đọc một bộ luật có sẵn.",
+      "status": "todo"
+    },
+    {
+      "slug": "truy-vet-opentelemetry",
+      "space": "observability",
+      "lang": "vi",
+      "name": "Truy vết phân tán với OpenTelemetry",
+      "nameEn": "Distributed tracing with OpenTelemetry",
+      "tech": true,
+      "brief": "Hành tinh thứ ba của Space Observability, hoàn thiện bộ ba metric, log, trace. Gợi ý 3 bài: trace, span, ngữ cảnh lan truyền (W3C traceparent) và khi nào truy vết trả lời được câu hỏi mà metric và log không trả lời được, nối tới \"Cảnh báo với Prometheus và Alertmanager: metric khác log thế nào\" và \"LogQL cơ bản và cảnh báo từ log: khi nào dùng metric thay vì log\"; gắn OpenTelemetry SDK vào một ứng dụng Node.js (tự động và thủ công) rồi gửi qua OpenTelemetry Collector (receiver, processor, exporter); lưu và xem trace bằng Grafana Tempo hoặc Jaeger, lấy mẫu (head và tail sampling) để giữ chi phí, nối trace với log qua trace_id, nối tới \"Gom log journald về Loki bằng Grafana Alloy: nhãn log đặt sao cho rẻ\". Không lặp lại cài Prometheus, PromQL hay LogQL. Đối chiếu tài liệu chính thức opentelemetry.io và grafana.com, ghi rõ phiên bản đã thử.",
       "status": "todo"
     },
     {
