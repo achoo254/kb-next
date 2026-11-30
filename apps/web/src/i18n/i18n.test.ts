@@ -39,3 +39,14 @@ describe('i18n', () => {
     expect(initialLocale('', undefined, ['vi', 'zh-CN'])).toBe('vi');
   });
 });
+
+describe('initialLocale on a page opened on a text', () => {
+  it('opens in the language of the text only for a reader who has not picked one', () => {
+    expect(initialLocale('', undefined, ['en-US'], 'vi')).toBe('vi');
+    expect(initialLocale('', undefined, ['vi-VN'], 'en')).toBe('en');
+    expect(initialLocale('', 'en', ['vi-VN'], 'vi')).toBe('en');
+    expect(initialLocale('?lang=en', undefined, ['vi-VN'], 'vi')).toBe('en');
+    expect(initialLocale('', undefined, ['vi-VN'], undefined)).toBe('vi');
+    expect(initialLocale('', undefined, ['en-US'], 'fr')).toBe('en');
+  });
+});

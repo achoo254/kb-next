@@ -252,11 +252,17 @@ export function App({ pathname, navKey = 'page' }: AppProps): ReactNode {
   const session = useSession();
   const path = routePath(pathname);
   const route = matchRoute(path);
-  const title = `${t(route.titleKey)} · ${brand.appName}`;
+  const title = route.code === 'S01' ? brand.appName : `${t(route.titleKey)} · ${brand.appName}`;
 
   useEffect(() => {
     document.title = title;
   }, [title]);
+
+  // The canonical link names the page that was loaded: after an in-app navigation it is another page's (browsers
+  // share that address).
+  useEffect(() => {
+    if (hasNavigatedInApp()) document.querySelector('link[rel="canonical"]')?.remove();
+  }, [navKey]);
 
   // The account's theme and reduced motion (H03) as the server keeps them: every screen follows at once.
   const sessionUser = session.status === 'ready' && session.signedIn ? session.user : undefined;

@@ -24,6 +24,13 @@ Route của web và board tương ứng: [`apps/web/src/routes.ts`](apps/web/src
 Graph (C13), cùng trang `/spaces` (mọi hệ, hệ có bài mới nhất trước; quỹ đạo Universe chỉ hiện vài hệ sôi động nhất), thấy mọi bài công khai (đã đăng, không ẩn); bài công khai hay riêng tư do người đăng chọn, quản trị quản
 lý mọi bài. Viết, lưu, yêu thích, bình luận, hỏi AI, cài đặt và trạm quản trị cần đăng nhập; khách thấy nút "Đăng
 nhập" ở thanh trên, đăng nhập xong quay về đúng trang. `/sitemap.xml` do server dựng từ các Space và bài công khai.
+Trang đọc công khai (`/`, `/u`, `/spaces`, `/s/<slug>`, `/d/<id>`) do server gửi với tiêu đề, mô tả, canonical, `hreflang`
+của riêng nó và nội dung nằm sẵn trong HTML, để công cụ tìm kiếm đọc được
+([`public-pages.ts`](apps/server/src/public-pages/public-pages.ts)); web app khởi động đè lên. Server **luôn đọc như khách**,
+kể cả khi người mở đã đăng nhập: bài riêng tư không bao giờ nằm trong HTML, và với khách thì bài đó, bài không tồn tại và
+địa chỉ sai là cùng một trang 404. Mở thẳng một bài thì web dùng ngôn ngữ của bài đó nếu người đọc chưa chọn ngôn ngữ
+(`data-text-lang`), nên mỗi địa chỉ chỉ có một ngôn ngữ. `index.html` tĩnh không được có canonical. Space liệt kê mọi bài
+công khai của cả hai ngôn ngữ trong HTML đó.
 Ngoài app còn trang giới thiệu `/` (S01), `/login` (S02), link chia sẻ `/l/<token>` (H02), trang lỗi (X02) và hai trang
 pháp lý song ngữ không có board: `/privacy` (quyền riêng tư: câu hỏi AI đi tới nhà cung cấp người dùng chọn bằng key riêng,
 Jev xử lý tìm kiếm phía server, cookie, link chia sẻ, sao lưu, xoá tài khoản và dữ liệu) và `/terms` (điều khoản sử dụng).

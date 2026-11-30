@@ -40,6 +40,7 @@ import { mcpRoutes } from './mcp/mcp-routes';
 import { safeErrorText } from './log-error';
 import { searchRoutes } from './api/search-routes';
 import { shareRoutes } from './api/share-routes';
+import { publicPageRoutes } from './public-pages/public-pages';
 import { type TemplateLoader, defaultTemplateLoader, ogPageRoutes } from './share/og-page';
 import { type BilingualSummary, loadImportedSummaries } from './search/document-summaries';
 import type { SearchService } from './search/search-service';
@@ -87,7 +88,7 @@ export function jevWithUsage(apiKey: string, db: Db, now: () => Date): JevClient
  * Collections), stored files (upload, download, Office editor saves, the Import Center), the Graph and Canvas, knowledge
  * journeys (builder and run), search,
  * the account's own AI keys, the Copilot, AI translation and AI writing
- * (all three on those keys), publishing (an author's own texts, the admins' published texts), the inbox, the
+ * (all three on those keys), the public pages (src/public-pages/), publishing (an author's own texts, the admins' published texts), the inbox, the
  * admin API (token, docs/admin-api.md), the MCP endpoint for AI agents (IdP access token, docs/mcp.md), workspace settings (members, roles, invites, audit), share links and their
  * preview page (/l/<token>), and the internal API for other services on this host (loopback only, /api/internal/). The
  * web app is static (nginx in production, Vite in dev).
@@ -121,6 +122,9 @@ export function createApp({
 
   // A share link's page with its link preview (GET only).
   app.use(ogPageRoutes({ config, db, now, loadTemplate }));
+
+  // The pages anyone may read, with their text in the HTML, always as a guest reads them (GET only).
+  app.use(publicPageRoutes({ config, db, loadTemplate }));
 
   // What search engines may crawl: the public Spaces and texts (GET only).
   app.use(sitemapRoutes({ config, db }));

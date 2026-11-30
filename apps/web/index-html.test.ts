@@ -43,6 +43,19 @@ describe('nginx site', () => {
     for (const line of conf().match(/access_log [^;]*;/g) ?? []) expect(line).toMatch(/^access_log (off|\S+ kb_notoken);$/);
   });
 
+  it('sends the public pages, and nothing below a text, to the server, with the static page when it is down', () => {
+    const [, source = '', block = ''] = /location ~ (\^\/\(u\|spaces\S*) \{([^}]*)\}/.exec(conf()) ?? [];
+    const pages = new RegExp(source);
+    for (const path of ['/', '/u', '/spaces', '/s/linux', '/d/55f274c5-f433-46b4-ab54-fb1dd6393957']) expect(pages.test(path), path).toBe(true);
+    for (const path of ['/index.html', '/d/x/edit', '/l/token', '/i/token', '/login', '/assets/a.js', '/sitemap.xml', '/me']) expect(pages.test(path), path).toBe(false);
+    expect(block).toContain('proxy_pass http://127.0.0.1:5320;');
+    expect(block).toContain('error_page 500 502 503 504 =200 /index.html;');
+  });
+
+  it('names no canonical page in the static index.html: each public page names its own', () => {
+    expect(readFileSync(file('./vite-brand.ts'), 'utf8')).not.toContain('canonical');
+  });
+
   it('lets the routes that take long texts through up to the server limit (1 MB)', () => {
     const block = /location ~ \^\/api\/\(documents\|admin\|journeys\|canvases\|write\)\(\/\|\$\) \{([^}]*)\}/.exec(conf())?.[1] ?? '';
     const size = /client_max_body_size (\d+)k;/.exec(block)?.[1];

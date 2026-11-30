@@ -59,13 +59,13 @@ export interface SharePreview {
 }
 
 /** `<meta {attr}="{key}" content="…">` replaced in place, or added before </head>. Values are escaped here. */
-function setMeta(html: string, attr: 'property' | 'name', key: string, content: string): string {
+export function setMeta(html: string, attr: 'property' | 'name', key: string, content: string): string {
   const tag = `<meta ${attr}="${key}" content="${escapeHtml(content)}" />`;
   const existing = new RegExp(`<meta\\s+${attr}="${key.replace(/[.:]/g, '\\$&')}"\\s+content="[^"]*"\\s*/?>`);
   return existing.test(html) ? html.replace(existing, () => tag) : html.replace('</head>', () => `  ${tag}\n  </head>`);
 }
 
-function setCanonical(html: string, url: string): string {
+export function setCanonical(html: string, url: string): string {
   const tag = `<link rel="canonical" href="${escapeHtml(url)}" />`;
   const existing = /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/;
   return existing.test(html) ? html.replace(existing, () => tag) : html.replace('</head>', () => `  ${tag}\n  </head>`);

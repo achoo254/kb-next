@@ -48,6 +48,19 @@ a {
   color: var(--c-text-muted);
 }
 
+/* What the server sends inside #root (apps/server/src/public-pages), readable until the app replaces it. */
+.first-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(24px + env(safe-area-inset-top)) 20px 48px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.first-page pre {
+  overflow-x: auto;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--c-focus);

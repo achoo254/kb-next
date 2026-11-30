@@ -16,7 +16,7 @@ hay user máy chủ vào đây; dùng alias SSH (`SSH_TARGET`) và placeholder n
 | Trình sửa Office | `kb-office.hoandat.com`, bản build nguyên của ranuts/document ở `/var/www/kb-office/current`, nginx phục vụ tĩnh ([office-editor.md](office-editor.md)) |
 | Trích chữ tệp tải lên | Apache Tika 2.9.3 dùng chung trên `.65` (loopback `127.0.0.1:9998`, có Tesseract `vie`/`eng`), gọi từ ngay process `kb-server`, một tệp một lúc ([text-extraction.md](text-extraction.md)) |
 | Database | Postgres dùng chung trên `.65`, database `kb`, role `kb` (dòng `host kb kb 127.0.0.1/32 scram-sha-256` trong `pg_hba.conf`); migration chạy khi server khởi động |
-| Đường vào | Cloudflare (bản ghi `A` `kb.hoandat.com` proxied, SSL "full") → nginx `conf.d/kb.hoandat.com.conf` (chứng chỉ origin dùng chung `/etc/pki/nginx/server.crt`) → `/api/`, `/auth/`, `/l/`, `/healthz`, `/sitemap.xml` sang API |
+| Đường vào | Cloudflare (bản ghi `A` `kb.hoandat.com` proxied, SSL "full") → nginx `conf.d/kb.hoandat.com.conf` (chứng chỉ origin dùng chung `/etc/pki/nginx/server.crt`) → các trang đọc công khai (`/`, `/u`, `/spaces`, `/s/…`, `/d/<id>`), `/api/`, `/auth/`, `/l/`, `/healthz`, `/sitemap.xml` sang API (API không trả lời thì các trang đọc lùi về `index.html` tĩnh) |
 | Đăng nhập | client `kb-web` trên `auth.hoandat.com` (mục Đăng nhập) |
 
 Việc định kỳ chạy ngay trong process `kb-server` (không cần cron): dọn phiên hết hạn (lúc khởi động, rồi mỗi giờ), xoá
@@ -293,6 +293,10 @@ Database chỉ giữ sha256 của token và 4 ký tự cuối; token không bao 
   trước không tính là lượt mở. Trang gửi cùng CSP và `Permissions-Policy` như `location /`; tối đa 120 lần mỗi phút mỗi IP.
 - `GET /api/l/<token>`: mở link (web H02), ghi lượt mở (giờ và tài khoản, khách thì trống); giới hạn 60 lần mỗi phút
   mỗi IP. Lượt mở cũ hơn 90 ngày bị xoá trong việc dọn hằng giờ.
+
+**Khi deploy bản có trang đọc công khai** (thay đổi nginx: `location ~ ^/(u|spaces|s/…|d/…)?/?$`): deploy code trước,
+kiểm `curl -s http://127.0.0.1:5320/d/<id>` trên máy chủ có canonical của chính bài, rồi mới đổi nginx (`nginx -t` trước khi
+reload). Làm ngược lại thì server cũ trả 404 cho mọi trang đọc. Quay về bản code cũ hơn thì trả nginx về trước.
 
 **Khi deploy bản có link chia sẻ** (thay đổi nginx: `location ~ ^/(api/)?l/` thay cho `location ^~ /l/` cũ): deploy
 code trước (migration `0014` chạy khi server khởi động), rồi mới chép `infra/nginx/kb.hoandat.com.conf` lên

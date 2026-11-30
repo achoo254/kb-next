@@ -8,6 +8,7 @@
  */
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { ApiError } from '../api/api-client';
+import { brand } from '../brand';
 import { type SpaceDetail, fetchSpace, readErrorOf } from '../api/content-api';
 import { contentLang, useI18n } from '../i18n/i18n';
 import { AppShell, type BreadcrumbItem, SHELL_PATHS } from '../layout/app-shell';
@@ -70,6 +71,11 @@ export function SpaceScreen({ slug }: { slug: string }): ReactNode {
 
   const detail = load.status === 'ready' ? load.detail : null;
   const collection = detail?.collections.find((c) => c.id === picked) ?? detail?.collections[0] ?? null;
+
+  const name = detail ? spaceName(locale, detail.space) : null;
+  useEffect(() => {
+    if (name !== null) document.title = `${name} · ${brand.appName}`;
+  }, [name]);
 
   function pick(id: string): void {
     setPicked(id);

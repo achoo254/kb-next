@@ -56,13 +56,16 @@ export const isLocale = (value: unknown): value is Locale => LOCALES.some((local
 const BROWSER_LOCALES: Readonly<Record<string, Locale>> = { vi: 'vi', zh: 'zh-CN' };
 
 /**
- * `?lang=` wins (a shared link), then the language picked in any hoandat.com app (cookie `hd_lang`), then the first
- * Vietnamese or Chinese language of the browser; everyone else reads English.
+ * `?lang=` wins (a shared link), then the language picked in any hoandat.com app (cookie `hd_lang`), then the
+ * language of the text the page was opened on (`data-text-lang`, written by the server's public pages): a link opens
+ * the text it names, and a search engine finds one language at one address. Then the first Vietnamese or Chinese
+ * language of the browser; everyone else reads English.
  */
-export function initialLocale(search: string, stored: Locale | undefined, browserLanguages: readonly string[]): Locale {
+export function initialLocale(search: string, stored: Locale | undefined, browserLanguages: readonly string[], textLang?: string): Locale {
   const fromQuery = new URLSearchParams(search).get('lang');
   if (isLocale(fromQuery)) return fromQuery;
   if (stored) return stored;
+  if (isLocale(textLang)) return textLang;
   for (const tag of browserLanguages) {
     const match = BROWSER_LOCALES[tag.toLowerCase().split('-')[0] ?? ''];
     if (match) return match;
@@ -87,7 +90,7 @@ const I18nContext = createContext<I18n | null>(null);
 export function I18nProvider({ children }: { children: ReactNode }): ReactNode {
   // Without a window (never in the browser) the page is English.
   const [locale, setLocale] = useState<Locale>(() =>
-    typeof window === 'undefined' ? 'en' : initialLocale(window.location.search, storedLocale(), navigator.languages),
+    typeof window === 'undefined' ? 'en' : initialLocale(window.location.search, storedLocale(), navigator.languages, document.documentElement.dataset.textLang),
   );
   useEffect(() => {
     document.documentElement.lang = locale;

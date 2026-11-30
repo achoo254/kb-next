@@ -90,7 +90,6 @@ export function renderIndexHtml(html: string, brand: KbBrand): string {
   const description = escapeHtml(brand.description);
   const tags = [
     `<meta name="description" content="${description}" />`,
-    `<link rel="canonical" href="${origin}/" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${escapeHtml(brand.appName)}" />`,
     `<meta property="og:title" content="${escapeHtml(brand.appName)} · song ngữ Anh – Việt" />`,
