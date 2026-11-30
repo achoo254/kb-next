@@ -88,6 +88,20 @@
   color: var(--landing-footer);
 }
 
+/* The support card, a guest's only: under the stage, above the footer. The board grows by the card's height so the
+   card never covers the feature cards (the stage ends at 903). */
+.landing .screen-board:has(.landing-support) {
+  min-height: max(100vh, 1080px);
+}
+
+.landing-support.sn-support-card {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 44px;
+  width: auto;
+}
+
 /* The stage of S01: the kit's neon stage with three wide feature cards, fanned like the board. */
 .landing-stage.kf-stage {
   position: absolute;
@@ -248,6 +262,16 @@
     height: auto;
     transform: none !important;
     margin-top: 0 !important;
+  }
+
+  .landing .screen-board:has(.landing-support) {
+    min-height: max(100vh, 900px);
+  }
+
+  .landing-support.sn-support-card {
+    position: static;
+    width: calc(100% - 32px);
+    margin-top: 24px;
   }
 
   .landing-footer {

@@ -1,4 +1,6 @@
 import { writePreference } from '@achoo254/app-shell/preferences';
+import { SupportCard } from '@achoo254/support-card';
+import '@achoo254/support-card/support-card.css';
 import { type ReactNode, useEffect, useState } from 'react';
 import { type SpaceListItem, fetchSpaces } from '../api/content-api';
 import { type SessionState, gateHref } from '../api/session-api';
@@ -62,6 +64,8 @@ function tiles(t: Translate): StageCard[] {
 /**
  * / (board S01): the landing for visitors. The hero and one way in ("Đăng nhập bằng tài khoản hoandat", straight on
  * to the IdP), the Universe preview and three feature cards on the stage. A signed-in visitor gets "Vào Universe".
+ * A guest also sees the ecosystem's quiet support card above the footer; a signed-in visitor, or one whose session
+ * is still loading, does not.
  */
 export function LandingPage({ session }: { session: SessionState }): ReactNode {
   const { t, locale, setLocale } = useI18n();
@@ -126,6 +130,7 @@ export function LandingPage({ session }: { session: SessionState }): ReactNode {
         <span className="landing-note">{signedIn ? t('landing.noteSignedIn', { account: BRAND_WORDS.account }) : t('landing.note')}</span>
       </div>
       <StageCards cards={tiles(t)} className="landing-stage" />
+      {session.status === 'ready' && !session.signedIn && <SupportCard app="kb" locale={locale} domain={brand.primaryTenant.domain} className="landing-support" />}
       <footer className="landing-footer">
         {t('landing.footer', { account: BRAND_WORDS.account })} · <LegalLinks />
       </footer>

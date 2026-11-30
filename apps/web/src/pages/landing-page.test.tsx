@@ -62,6 +62,20 @@ describe('LandingPage', () => {
     expect(screen.queryByRole('link', { name: 'Sign in' })).toBeNull();
   });
 
+  it('invites a guest to support the app above the footer, and nobody else', () => {
+    const { unmount } = renderWithI18n(<LandingPage session={OUT} />);
+    expect(screen.getByRole('link', { name: 'Buy a coffee' }).getAttribute('href')).toBe('https://hoandat.com/ung-ho?utm_source=kb&utm_medium=support_card&lang=en');
+    expect(document.querySelector('.landing-support + .landing-footer')).not.toBeNull();
+    unmount();
+    // Signed in, or before the session is known: no card.
+    for (const session of [IN, { status: 'loading' } satisfies SessionState]) {
+      const view = renderWithI18n(<LandingPage session={session} />);
+      expect(screen.queryByRole('link', { name: 'Buy a coffee' })).toBeNull();
+      expect(document.querySelector('.sn-support-card')).toBeNull();
+      view.unmount();
+    }
+  });
+
   it('switches the language from the top bar', () => {
     renderWithI18n(<LandingPage session={OUT} />);
     // vi → en → zh-CN → vi: from English the next language is Simplified Chinese, then Vietnamese.
