@@ -29,7 +29,11 @@ của riêng nó và nội dung nằm sẵn trong HTML, để công cụ tìm ki
 ([`public-pages.ts`](apps/server/src/public-pages/public-pages.ts)); web app khởi động đè lên. Server **luôn đọc như khách**,
 kể cả khi người mở đã đăng nhập: bài riêng tư không bao giờ nằm trong HTML, và với khách thì bài đó, bài không tồn tại và
 địa chỉ sai là cùng một trang 404. Mở thẳng một bài thì web dùng ngôn ngữ của bài đó nếu người đọc chưa chọn ngôn ngữ
-(`data-text-lang`), nên mỗi địa chỉ chỉ có một ngôn ngữ. `index.html` tĩnh không được có canonical. Space liệt kê mọi bài
+(`data-text-lang`), nên mỗi địa chỉ chỉ có một ngôn ngữ. `index.html` tĩnh không được có canonical.
+Web app vẫn gọi API để dựng các trang này, nên [`robots.txt`](apps/web/public/robots.txt) phải cho phép mọi API mà trang đọc cần
+(mọi câu trả lời `/api/` đều mang `X-Robots-Tag: noindex`); thiếu một API thì Google chụp phải màn lỗi. Lần tải đầu gặp lỗi
+mạng hay lỗi máy chủ thì bài, Space và danh sách Space giữ nội dung server đã gửi
+([`first-page.tsx`](apps/web/src/layout/first-page.tsx)). Kiểm theo đúng `robots.txt`: `e2e/search-engine.spec.ts`. Space liệt kê mọi bài
 công khai của cả hai ngôn ngữ trong HTML đó.
 Ngoài app còn trang giới thiệu `/` (S01), `/login` (S02), link chia sẻ `/l/<token>` (H02), trang lỗi (X02) và hai trang
 pháp lý song ngữ không có board: `/privacy` (quyền riêng tư: câu hỏi AI đi tới nhà cung cấp người dùng chọn bằng key riêng,

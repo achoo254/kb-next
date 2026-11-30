@@ -162,6 +162,13 @@ describe('the answer', () => {
     expect(PAGE_CSP).not.toMatch(/script-src[^;]*unsafe-inline/);
   });
 
+  it('is the only one search engines may keep: every API answer is noindex, errors included', async () => {
+    for (const path of ['/api/session', '/api/spaces', `/api/documents/${vi}`, `/api/documents/${closed.private}`, '/api/no-such-route']) {
+      expect((await fetch(`${server.origin}${path}`)).headers.get('x-robots-tag'), path).toBe('noindex');
+    }
+    expect((await page(`/d/${vi}`)).res.headers.get('x-robots-tag')).toBeNull();
+  });
+
   it('is a 503 without the page template, which nginx turns into the static page', async () => {
     templateFails = true;
     expect((await page('/')).status).toBe(503);

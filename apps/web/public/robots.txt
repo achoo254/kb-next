@@ -1,5 +1,11 @@
 User-agent: *
 Allow: /
+# The public reading pages load their text from these: without them a search engine renders an error screen. The
+# server decides who may read what (always, not this file), and marks every /api/ answer noindex.
+Allow: /api/session
+Allow: /api/spaces
+Allow: /api/documents/
+Allow: /api/recent
 Disallow: /api/
 Disallow: /auth/
 # Share links are private to the people they were sent to.

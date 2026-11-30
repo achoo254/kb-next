@@ -112,6 +112,12 @@ export function createApp({
   app.set('trust proxy', 'loopback');
   app.use(helmet());
 
+  // robots.txt lets search engines call the reading API to render the public pages; its answers are never results.
+  app.use('/api', (_req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex');
+    next();
+  });
+
   app.get('/healthz', async (_req, res) => {
     await db.execute(sql`select 1`);
     res.set('Cache-Control', 'no-store').type('text/plain').send('ok');

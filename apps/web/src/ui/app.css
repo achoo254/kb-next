@@ -57,6 +57,12 @@ a {
   overflow-wrap: anywhere;
 }
 
+.first-page-retry {
+  margin: 0;
+  padding: 0 20px calc(32px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
 .first-page pre {
   overflow-x: auto;
 }

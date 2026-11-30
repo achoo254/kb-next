@@ -9,6 +9,7 @@ import { ApiError } from '../api/api-client';
 import { type DocumentView, fetchDocument } from '../api/content-api';
 import { brand } from '../brand';
 import { contentLang, useI18n } from '../i18n/i18n';
+import { KeptFirstPage, hasFirstPage } from '../layout/first-page';
 import { AppShell, type BreadcrumbItem, SHELL_PATHS } from '../layout/app-shell';
 import { useDevice } from '../layout/device';
 import { journeyPath } from '../layout/shell-paths';
@@ -314,6 +315,7 @@ export function ReaderScreen({ id }: { id: string }): ReactNode {
     if (view) document.title = `${view.document.title} · ${brand.appName}`;
   }, [view]);
 
+  if (load.status === 'failed' && (load.error === 'offline' || load.error === 'server') && hasFirstPage()) return <KeptFirstPage onRetry={() => void reload()} />;
   if (device === 'phone') return <ReaderPhone id={id} load={load} onRetry={reload} />;
 
   return (

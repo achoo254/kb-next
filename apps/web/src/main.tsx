@@ -11,6 +11,7 @@ import { createRoot } from 'react-dom/client';
 import { RoutedApp } from './app';
 import { I18nProvider } from './i18n/i18n';
 import { installBoardZoom } from './layout/board-zoom';
+import { keepFirstPage } from './layout/first-page';
 import { installOfficeSync } from './pages/office-sync';
 import { applyPrefs, readStoredPrefs } from './ui/display-prefs';
 import { applyReaderTextSize, readStoredReaderTextSize } from './ui/reader-text-size';
@@ -31,6 +32,7 @@ installOfficeSync();
 
 const root = document.getElementById('root');
 if (!root) throw new Error('#root missing from index.html');
+keepFirstPage(root);
 const pathname = window.location.pathname;
 void devKit(pathname).then((kit) => {
   createRoot(root).render(

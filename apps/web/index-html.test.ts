@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { robotsAllows } from './e2e/robots-rules';
 
 /*
  * The page has no inline script, so the CSP of the nginx site can allow scripts from the site only, with no hash to
@@ -18,6 +19,22 @@ describe('index.html', () => {
 
   it('sends no Referer (share links carry their token in the address)', () => {
     expect(readFileSync(file('./index.html'), 'utf8')).toContain('<meta name="referrer" content="no-referrer" />');
+  });
+});
+
+describe('robots.txt', () => {
+  const robots = (): string => readFileSync(file('./public/robots.txt'), 'utf8');
+
+  it('lets search engines load what the public pages show', () => {
+    for (const path of ['/', '/s/linux', '/d/x', '/assets/a.js', '/api/session', '/api/spaces', '/api/spaces/linux?lang=vi', '/api/documents/x?lang=vi', '/api/recent']) {
+      expect(robotsAllows(robots(), path), path).toBe(true);
+    }
+  });
+
+  it('keeps every other API, sign-in and share links out', () => {
+    for (const path of ['/api/me', '/api/files/x', '/api/admin/stats', '/api/l/token', '/api/invites/token', '/api/search?q=x', '/auth/login', '/l/token']) {
+      expect(robotsAllows(robots(), path), path).toBe(false);
+    }
   });
 });
 

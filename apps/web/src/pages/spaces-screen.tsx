@@ -5,6 +5,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { type SpaceListItem, fetchSpaces } from '../api/content-api';
 import { contentLang, useI18n } from '../i18n/i18n';
+import { KeptFirstPage, hasFirstPage } from '../layout/first-page';
 import { AppShell, SHELL_PATHS } from '../layout/app-shell';
 import { Button } from '../ui/button';
 import { Crystal } from '../ui/crystal';
@@ -42,6 +43,7 @@ export function SpacesScreen(): ReactNode {
     setAttempt((n) => n + 1);
   };
 
+  if (load.status === 'failed' && hasFirstPage()) return <KeptFirstPage onRetry={reload} />;
   return (
     <AppShell screen="Spaces" rail="spaces" veil="strong" breadcrumb={[{ label: 'Universe', href: SHELL_PATHS.universe }, { label: t('spaces.title') }]}>
       <div className="spaces-screen" data-id="spaces-screen" data-state={load.status}>

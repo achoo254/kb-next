@@ -11,6 +11,7 @@ import { ApiError } from '../api/api-client';
 import { brand } from '../brand';
 import { type SpaceDetail, fetchSpace, readErrorOf } from '../api/content-api';
 import { contentLang, useI18n } from '../i18n/i18n';
+import { KeptFirstPage, hasFirstPage } from '../layout/first-page';
 import { AppShell, type BreadcrumbItem, SHELL_PATHS } from '../layout/app-shell';
 import { ErrorPanel } from './error-screen';
 import { CollectionGrid, DocumentPanel, SpaceLoading } from './space-documents';
@@ -88,6 +89,7 @@ export function SpaceScreen({ slug }: { slug: string }): ReactNode {
   if (detail) breadcrumb.push({ label: spaceName(locale, detail.space) });
   if (collection) breadcrumb.push({ label: spaceName(locale, collection) });
 
+  if (load.status === 'failed' && load.error === 'server' && hasFirstPage()) return <KeptFirstPage onRetry={() => void reload()} />;
   return (
     <AppShell screen="C10" rail="spaces" breadcrumb={breadcrumb} spaceHref={`/s/${encodeURIComponent(slug)}`} className="space-shell">
       <div className="space-screen" data-id="space-screen" data-state={load.status === 'ready' ? (collection && collection.documents.length === 0 ? 'empty' : 'ready') : load.status === 'failed' ? load.error : 'loading'}>
