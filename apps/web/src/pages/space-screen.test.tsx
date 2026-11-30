@@ -161,6 +161,33 @@ describe('SpaceScreen', () => {
     expect(screen.queryByRole('link', { name: 'Write the first piece' })).toBeNull();
   });
 
+  it('lists the texts outside every collection next to the collections, and keeps that choice in the address', async () => {
+    fetchMock.mockImplementation(async () => answer(200, detail({ uncollected: [doc('iso', 'Ghi nhớ ISO', { type: 'note', origin: 'own', status: 'private', collectionId: null })] })));
+    const { unmount } = renderWithI18n(<SpaceScreen slug="networking" />);
+    const outside = await screen.findByRole('button', { name: /Outside collections/ });
+    expect(outside.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByRole('button', { name: /Core protocols/ }).getAttribute('aria-pressed')).toBe('true');
+
+    fireEvent.click(outside);
+    expect(window.location.search).toBe('?c=none');
+    expect(outside.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: /Core protocols/ }).getAttribute('aria-pressed')).toBe('false');
+    const docs = screen.getByRole('region', { name: /Outside collections/ });
+    expect(within(docs).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/d/iso']);
+    expect(within(screen.getByRole('navigation', { name: 'You are here' })).getByText('Outside collections').getAttribute('aria-current')).toBe('page');
+    unmount();
+
+    renderWithI18n(<SpaceScreen slug="networking" />);
+    expect((await screen.findByRole('link', { name: /Ghi nhớ ISO/ })).getAttribute('href')).toBe('/d/iso');
+  });
+
+  it('shows no "Outside collections" when every text is in one, whatever the address says', async () => {
+    window.history.replaceState(null, '', '/s/networking?c=none');
+    renderWithI18n(<SpaceScreen slug="networking" />);
+    expect(await screen.findByRole('region', { name: /Core protocols/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Outside collections/ })).toBeNull();
+  });
+
   it('filters by origin and puts the documents being read first', async () => {
     renderWithI18n(<SpaceScreen slug="networking" />);
     await screen.findByRole('heading', { level: 1, name: 'Networking' });

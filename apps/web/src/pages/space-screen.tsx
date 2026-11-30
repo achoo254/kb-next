@@ -23,6 +23,8 @@ type SpaceLoad = { status: 'loading' } | { status: 'ready'; detail: SpaceDetail 
 
 /** The query parameter holding the picked collection (`/s/networking?c=<id>`), so a link can open one. */
 export const COLLECTION_PARAM = 'c';
+/** Its value for the texts outside every collection (collection ids are UUIDs, so none can be this). */
+const UNCOLLECTED = 'none';
 
 function collectionFromUrl(): string | null {
   return new URLSearchParams(window.location.search).get(COLLECTION_PARAM);
@@ -71,7 +73,10 @@ export function SpaceScreen({ slug }: { slug: string }): ReactNode {
   const [picked, setPicked] = useState<string | null>(collectionFromUrl);
 
   const detail = load.status === 'ready' ? load.detail : null;
-  const collection = detail?.collections.find((c) => c.id === picked) ?? detail?.collections[0] ?? null;
+  // The texts outside every collection are one more choice; without collections they are the whole list.
+  const hasUncollectedChoice = detail !== null && detail.collections.length > 0 && detail.uncollected.length > 0;
+  const uncollectedPicked = hasUncollectedChoice && picked === UNCOLLECTED;
+  const collection = uncollectedPicked ? null : (detail?.collections.find((c) => c.id === picked) ?? detail?.collections[0] ?? null);
 
   const name = detail ? spaceName(locale, detail.space) : null;
   useEffect(() => {
@@ -88,6 +93,7 @@ export function SpaceScreen({ slug }: { slug: string }): ReactNode {
   const breadcrumb: BreadcrumbItem[] = [{ label: 'Universe', href: SHELL_PATHS.universe }];
   if (detail) breadcrumb.push({ label: spaceName(locale, detail.space) });
   if (collection) breadcrumb.push({ label: spaceName(locale, collection) });
+  else if (uncollectedPicked) breadcrumb.push({ label: t('space.uncollected') });
 
   if (load.status === 'failed' && load.error === 'server' && hasFirstPage()) return <KeptFirstPage onRetry={() => void reload()} />;
   return (
@@ -103,10 +109,21 @@ export function SpaceScreen({ slug }: { slug: string }): ReactNode {
           <>
             <SpaceCrystal detail={detail} locale={locale} t={t} />
             <SpaceHeader detail={detail} locale={locale} t={t} />
-            {detail.collections.length > 0 && <CollectionGrid collections={detail.collections} selectedId={collection?.id ?? null} onSelect={pick} />}
+            {detail.collections.length > 0 && (
+              <CollectionGrid
+                choices={[
+                  ...detail.collections.map((c) => ({ ...c, name: spaceName(locale, c) })),
+                  ...(hasUncollectedChoice
+                    ? [{ id: UNCOLLECTED, name: t('space.uncollected'), tint: detail.space.tint, glow: detail.space.glow, art: detail.space.art, documentCount: detail.uncollected.length }]
+                    : []),
+                ]}
+                selectedId={uncollectedPicked ? UNCOLLECTED : (collection?.id ?? null)}
+                onSelect={pick}
+              />
+            )}
             <DocumentPanel
               key={collection?.id ?? 'uncollected'}
-              title={collection ? spaceName(locale, collection) : t('space.allDocuments')}
+              title={collection ? spaceName(locale, collection) : t(uncollectedPicked ? 'space.uncollected' : 'space.allDocuments')}
               documents={collection ? collection.documents : detail.uncollected}
               permissions={detail.permissions}
             />

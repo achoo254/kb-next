@@ -196,21 +196,28 @@ interface DetailProps {
 type Action = { kind: 'link'; label: MineMessageKey; href: string } | { kind: 'unpublish'; label: MineMessageKey };
 
 /**
- * What can be done with a text at each step (the board's buttons): the author edits it whatever its status,
+ * What can be done with a text at each step (the board's buttons): the author reads and edits it whatever
+ * its status (a stored file has one "Mở" for both),
  * publishing opens C04 (where it goes, then C06), sharing a published text opens C18, and taking it down happens here.
  */
 export function actionsOf(item: MineItem): Action[] {
   if (item.kind === 'canvas') return [{ kind: 'link', label: 'mine.action.open', href: item.href }];
-  const edit: Action = item.docType === 'office' ? { kind: 'link', label: 'mine.action.open', href: item.href } : { kind: 'link', label: 'mine.action.edit', href: `${item.href}/edit` };
+  const open: Action[] =
+    item.docType === 'office'
+      ? [{ kind: 'link', label: 'mine.action.open', href: item.href }]
+      : [
+          { kind: 'link', label: 'mine.action.read', href: item.href },
+          { kind: 'link', label: 'mine.action.edit', href: `${item.href}/edit` },
+        ];
   const unpublish: Action = { kind: 'unpublish', label: 'mine.action.unpublish' };
   switch (item.status) {
     case 'draft':
     case 'private':
-      return [edit, { kind: 'link', label: 'mine.action.publish', href: publishPath(item.id) }];
+      return [...open, { kind: 'link', label: 'mine.action.publish', href: publishPath(item.id) }];
     case 'approved':
-      return [edit, { kind: 'link', label: 'mine.action.share', href: sharePagePath(item.id) }, unpublish];
+      return [...open, { kind: 'link', label: 'mine.action.share', href: sharePagePath(item.id) }, unpublish];
     case 'hidden':
-      return [edit, unpublish];
+      return [...open, unpublish];
   }
 }
 

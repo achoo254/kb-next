@@ -128,11 +128,13 @@ describe('the board’s state', () => {
 });
 
 describe('picking a planet', () => {
-  it('shows what each step allows: the author edits, shares, takes down and deletes a published text; publishes a private one', async () => {
+  it('shows what each step allows: the author reads, edits, shares, takes down and deletes a published text; publishes a private one', async () => {
     await ready();
     fireEvent.click(screen.getByRole('button', { name: 'Máy mới xin IP thế nào · Đã đăng · Cộng đồng' }));
     const detail = within(screen.getByRole('complementary', { name: 'Chi tiết' }));
     expect(detail.getByText('Networking › Giao thức nền tảng')).toBeTruthy();
+    expect(detail.getAllByRole('link').map((link) => link.textContent)).toEqual(['Đọc', 'Sửa', 'Chia sẻ']);
+    expect(detail.getByRole('link', { name: 'Đọc' }).getAttribute('href')).toBe('/d/n1');
     expect(detail.getByRole('link', { name: 'Sửa' }).getAttribute('href')).toBe('/d/n1/edit');
     expect(detail.getByRole('link', { name: 'Chia sẻ' }).getAttribute('href')).toBe('/d/n1/share');
     expect((detail.getByRole('button', { name: 'Bỏ vào thùng rác' }) as HTMLButtonElement).disabled).toBe(false);
@@ -144,11 +146,13 @@ describe('picking a planet', () => {
     // A text left waiting for review: private, the author publishes it from C04.
     fireEvent.click(screen.getByRole('button', { name: 'Ghi chú: swap trên Ubuntu · Riêng tư' }));
     expect(detail.getByText('Ghi chú · sửa 1 giờ trước')).toBeTruthy();
+    expect(detail.getByRole('link', { name: 'Đọc' }).getAttribute('href')).toBe('/d/n2');
     expect(detail.getByRole('link', { name: 'Đăng' }).getAttribute('href')).toBe('/d/n2/publish');
     expect(detail.queryByRole('button', { name: 'Gỡ xuống' })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'lab-notes.docx · Riêng tư' }));
     expect(detail.getByRole('link', { name: 'Mở' }).getAttribute('href')).toBe('/d/o1');
+    expect(detail.queryByRole('link', { name: 'Đọc' })).toBeNull();
     // Publishing opens C04: where it goes, then its "Đăng công khai" publishes it (C06).
     expect(detail.getByRole('link', { name: 'Đăng' }).getAttribute('href')).toBe('/d/o1/publish');
     expect(detail.getByText('Vũ trụ của bạn')).toBeTruthy();

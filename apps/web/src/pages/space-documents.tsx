@@ -9,7 +9,7 @@ import { OriginTag } from '../ui/origin-tag';
 import { Skeleton } from '../ui/skeleton';
 import { cardKind, originOf, progressText } from './space-labels';
 import { useSpaceText } from './space-messages';
-import { spaceName, tintStyle } from './space-panels';
+import { tintStyle } from './space-panels';
 
 export type OriginFilter = 'all' | 'official' | 'community';
 const FILTERS: readonly OriginFilter[] = ['all', 'official', 'community'];
@@ -22,15 +22,20 @@ export function visibleDocuments(docs: readonly DocumentSummary[], filter: Origi
   return [...kept.filter(reading), ...kept.filter((doc) => !reading(doc))];
 }
 
-export function CollectionGrid({ collections, selectedId, onSelect }: { collections: readonly SpaceCollection[]; selectedId: string | null; onSelect(id: string): void }): ReactNode {
-  const { t, locale } = useSpaceText();
+/** A card of the grid: a collection, or the texts outside every collection. */
+export interface CollectionChoice extends Pick<SpaceCollection, 'id' | 'tint' | 'glow' | 'art' | 'documentCount'> {
+  name: string;
+}
+
+export function CollectionGrid({ choices, selectedId, onSelect }: { choices: readonly CollectionChoice[]; selectedId: string | null; onSelect(id: string): void }): ReactNode {
+  const { t } = useSpaceText();
   return (
     <section className="space-collections" aria-labelledby="space-collections-title" data-id="space-collections">
       <h2 id="space-collections-title" className="space-section-title">
         {t('space.collections')}
       </h2>
       <div className="space-collection-grid">
-        {collections.map((collection) => {
+        {choices.map((collection) => {
           const selected = collection.id === selectedId;
           return (
             <button
@@ -46,7 +51,7 @@ export function CollectionGrid({ collections, selectedId, onSelect }: { collecti
                 <img src={collection.art} alt="" />
               </span>
               <span className="space-collection-text">
-                <span className="space-collection-name">{spaceName(locale, collection)}</span>
+                <span className="space-collection-name">{collection.name}</span>
                 <span className="space-collection-meta">{t('space.documentCount', { count: collection.documentCount })}</span>
               </span>
             </button>
@@ -81,7 +86,7 @@ function DocumentCard({ doc }: { doc: DocumentSummary }): ReactNode {
 }
 
 interface DocumentPanelProps {
-  /** The collection's name, or the Space's when it has no collections (the personal Space's files). */
+  /** The collection's name, "Ngoài bộ sưu tập", or "Tài liệu" when the Space has no collections. */
   title: string;
   documents: readonly DocumentSummary[];
   permissions: SpacePermissions;

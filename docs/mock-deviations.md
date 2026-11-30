@@ -116,3 +116,5 @@ của bộ kiểm giống mock ([`parity-testing.md`](parity-testing.md)) chỉ 
 | C02, C07 | Không còn màn "bài chờ duyệt hay đã đăng bị khoá với tác giả": tác giả sửa được bài của mình ở mọi bước. Nút sang C04 ghi "Xuất bản" (board "Gửi duyệt") | Chủ dự án chốt 07/11/2026: tác giả toàn quyền, bỏ duyệt | |
 | C20 | Không có thông báo mới loại duyệt. Thông báo "bài mới chờ duyệt" cũ của quản trị mở thẳng bài (không còn A01) và ghi rằng tác giả giờ tự đăng bài | Chủ dự án chốt 07/11/2026: tác giả toàn quyền, bỏ duyệt | |
 | H03, C08 | Thêm một link nhỏ "Trí nhớ của AI" tới `/memory` (màn không có board): H03 dưới thẻ "Key riêng", C08 trên thanh tab, trước nút đổi kiểu xem | Trang trí nhớ của AI trong Chat cần lối vào từ cài đặt và trang của tôi; link chữ nhỏ ít lệch board nhất (28/11/2026) | |
+| C10 | Space vừa có bộ sưu tập vừa có bài nằm ngoài thì có thêm ô "Ngoài bộ sưu tập" kèm số bài, dùng màu và pha lê của Space (`?c=none`) | Không có ô này thì các bài đó không hiện ở đâu trên C10 (30/11/2026) | |
+| C08 | Khung chi tiết của bài dạng văn bản có nút chính "Đọc", nút "Sửa" thành nút phụ | Trước đó khung này không có đường vào trang đọc (30/11/2026) | |
