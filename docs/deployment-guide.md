@@ -339,6 +339,8 @@ systemctl start kb-server   # rồi dựng lại chỉ mục: mục "Meilisearch
 
 Tệp bí mật của Key riêng (`/etc/kb-keys/`) không nằm trong bản sao lưu này (xem mục "Key riêng").
 
+**Bản sao ngoài máy chủ (từ 01/12/2026):** mỗi đêm, database `kb` và các tệp được gộp với dữ liệu Chat thành một bộ. Mac kéo bộ đã mã hoá về và có thể khôi phục thử mà không cần máy chủ. Script và hướng dẫn nằm ở `chat-next`: `infra/chat/offsite-backup/` và `docs/deployment-guide.md`, mục "Sao lưu ra ngoài máy chủ". `backup-kb.sh` vẫn chạy như trên.
+
 ## Deploy qua CI
 
 **Deploy khi gọi (từ 25/11/2026):** push lên `main` chỉ chạy `ci`. Xong một việc thì chạy `tools/deploy-prod.sh` của workspace `hoandat-app` (hoặc `gh workflow run deploy.yml`); mỗi tối 22:15 workflow tự chạy nếu `main` đi trước lần deploy thành công gần nhất. Workflow lấy đầu `main` (không chờ `ci`) rồi `deploy.yml` chạy: job `build`
