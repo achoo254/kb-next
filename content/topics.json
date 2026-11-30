@@ -292,7 +292,7 @@
       "nameEn": "Ceph basics",
       "tech": true,
       "brief": "Gợi ý 3 bài: kiến trúc Ceph (MON, OSD, MGR) và thuật toán CRUSH; ba kiểu lưu trữ RBD, CephFS, RGW; theo dõi sức khoẻ cụm và xử lý khi một OSD hỏng. Nối tới \"Object, bucket và key trong object storage: khác tập tin và thư mục ở chỗ nào\" và \"Ký yêu cầu S3, URL có chữ ký tạm và chính sách truy cập bucket\" (RGW nói giao thức S3, không lặp lại phần S3) và \"Cảnh báo với Prometheus và Alertmanager: metric khác log thế nào\" (module prometheus của MGR); ghi rõ bản phát hành Ceph, đối chiếu docs.ceph.com.",
-      "status": "todo"
+      "status": "queued"
     },
     {
       "slug": "iso-27001-doi-chieu-tcvn-14423",
