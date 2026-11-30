@@ -33,7 +33,8 @@ kể cả khi người mở đã đăng nhập: bài riêng tư không bao giờ
 Web app vẫn gọi API để dựng các trang này, nên [`robots.txt`](apps/web/public/robots.txt) phải cho phép mọi API mà trang đọc cần
 (mọi câu trả lời `/api/` đều mang `X-Robots-Tag: noindex`); thiếu một API thì Google chụp phải màn lỗi. Lần tải đầu gặp lỗi
 mạng hay lỗi máy chủ thì bài, Space và danh sách Space giữ nội dung server đã gửi
-([`first-page.tsx`](apps/web/src/layout/first-page.tsx)). Kiểm theo đúng `robots.txt`: `e2e/search-engine.spec.ts`. Space liệt kê mọi bài
+([`first-page.tsx`](apps/web/src/layout/first-page.tsx)). Kiểm theo đúng `robots.txt`:
+`e2e/search-engine.spec.ts` (`pnpm --filter @kb/web e2e:search-engine`; CI chạy khi server hoặc web đổi). Space liệt kê mọi bài
 công khai của cả hai ngôn ngữ trong HTML đó.
 Ngoài app còn trang giới thiệu `/` (S01), `/login` (S02), link chia sẻ `/l/<token>` (H02), trang lỗi (X02) và hai trang
 pháp lý song ngữ không có board: `/privacy` (quyền riêng tư: câu hỏi AI đi tới nhà cung cấp người dùng chọn bằng key riêng,

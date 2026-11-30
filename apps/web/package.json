@@ -9,6 +9,7 @@
     "preview": "vite preview --port 5321 --strictPort",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p e2e/tsconfig.json",
     "e2e": "playwright test -c e2e/playwright.config.ts",
+    "e2e:search-engine": "playwright test search-engine -c e2e/playwright.config.ts --project=chromium --forbid-only",
     "parity": "playwright test -c e2e/playwright.config.ts --project parity"
   },
   "dependencies": {

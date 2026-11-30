@@ -1,6 +1,7 @@
 # Gates for every push to main and every pull request: lint, typecheck and
 # build on every commit; the server's and the web app's tests in parallel, each
-# only when the commit touches what it reads (see `changes`). deploy.yml runs on
+# only when the commit touches what it reads (see `changes`), and the public
+# pages as a search engine renders them when either changed. deploy.yml runs on
 # demand and does not wait for this workflow.
 name: ci
 
@@ -153,3 +154,32 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec vitest run --project web --maxWorkers=2
+
+  # The public pages in a real browser that may only fetch what robots.txt allows, as a search engine renders them
+  # (apps/web/e2e/search-engine.spec.ts): an article once ended on an error screen only there. It needs the server and
+  # the web app, so a change to either runs it. The other browser tests stay on the dev machine.
+  test-search-engine:
+    needs: changes
+    if: needs.changes.outputs.server == 'true' || needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Only the headless shell, without apt: the runner image has Chrome's system libraries, and its apt mirrors
+      # have been unreachable at times.
+      - run: pnpm --filter @kb/web exec playwright install --only-shell chromium
+      - run: pnpm --filter @kb/web e2e:search-engine
+      - if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: search-engine-results
+          path: apps/web/test-results/
+          retention-days: 7
