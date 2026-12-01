@@ -42,7 +42,7 @@ const { account, idp, host } = BRAND_WORDS;
 /** Where a reader asks questions (the ecosystem's page, as on the other hoandat apps). */
 const CONTACT = { vi: 'Trang Facebook Hoandat Apps', en: 'the Hoandat Apps Facebook Page', 'zh-CN': 'Hoandat Apps 的 Facebook 主页' } as const;
 
-const UPDATED = { vi: 'Cập nhật ngày 01/12/2026', en: 'Last updated 1 December 2026', 'zh-CN': '最后更新：2026 年 12 月 1 日' } as const;
+const UPDATED = { vi: 'Cập nhật ngày 13/11/2026', en: 'Last updated 13 November 2026', 'zh-CN': '最后更新：2026 年 11 月 13 日' } as const;
 
 /** Where an account is deleted: the hoandat account page, at its deletion section (auth-next ADR 0018). */
 const ACCOUNT_DELETE_URL = `${IDP_ACCOUNT_URL}#account-delete`;
@@ -143,7 +143,7 @@ const PRIVACY_VI: LegalDoc = {
       items: [
         'Mọi truy cập đi qua Cloudflare (bảo vệ và tăng tốc). Trang có thể dùng Cloudflare Web Analytics để đếm lượt xem trang; công cụ này không đặt cookie và không theo dõi bạn sang trang khác. App không quảng cáo và không bán dữ liệu.',
         'Log của máy chủ web ghi địa chỉ IP, trình duyệt, đường dẫn trang và thời gian; không ghi chuỗi truy vấn hay trang dẫn tới, và mã của link chia sẻ hay link mời không bao giờ vào log. Giới hạn tần suất đếm lượt theo IP hoặc tài khoản trong bộ nhớ, không ghi lại.',
-        `Mỗi ngày máy chủ sao lưu database và thư mục tệp tải lên, giữ ${BACKUP_KEEP_DAYS} ngày rồi xoá. Máy tính của người vận hành cũng tải về mỗi ngày một bản sao đã mã hoá; khoá giải mã không nằm trên máy chủ. Vì vậy dữ liệu đã xoá thường còn trong các bản này tối đa ${BACKUP_KEEP_DAYS} ngày. Nếu việc sao lưu gặp lỗi, bản gần nhất được giữ tới khi sao lưu chạy lại. Khoá bí mật dùng để mã hoá key AI không nằm trong bản sao lưu.`,
+        `Mỗi ngày máy chủ sao lưu database và thư mục tệp tải lên, giữ ${BACKUP_KEEP_DAYS} ngày rồi xoá. Vì vậy dữ liệu đã xoá có thể còn trong bản sao lưu tối đa ${BACKUP_KEEP_DAYS} ngày. Khoá bí mật dùng để mã hoá key AI không nằm trong bản sao lưu.`,
       ],
     },
     {
@@ -167,7 +167,7 @@ const PRIVACY_VI: LegalDoc = {
         'Bài chính thức ngoài Space cá nhân, ở bất kỳ bước nào: chúng thuộc workspace.',
         'Bài cộng đồng đã xuất bản: đó là bài công khai người khác đọc và dẫn tới, tác giả hiện là "Tài khoản đã xoá". Muốn gỡ, hãy thôi xuất bản hay xoá chúng trước khi xoá tài khoản.',
         'Các phiên bản và quyết định duyệt bạn viết trên những bài còn lại, và nhật ký kiểm toán (thêm một dòng ghi tài khoản đã bị xoá).',
-        `Bản sao lưu: thường tối đa ${BACKUP_KEEP_DAYS} ngày, trừ khi việc sao lưu gặp lỗi.`,
+        `Bản sao lưu, cho tới khi hết ${BACKUP_KEEP_DAYS} ngày.`,
         'Link chia sẻ, token API và link mời bạn tạo bị thu hồi. Tên, email và ảnh bị xoá khỏi tài khoản: chỉ còn một dòng không tên để bài giữ lại vẫn có tác giả.',
       ],
     },
@@ -275,7 +275,7 @@ const PRIVACY_EN: LegalDoc = {
       items: [
         'All traffic goes through Cloudflare (protection and speed). The site may use Cloudflare Web Analytics to count page views; it sets no cookie and does not follow you to other sites. The app shows no ads and sells no data.',
         'The web server log records the IP address, browser, page path and time; never query strings or the referring page, and the codes of share and invite links never enter the log. Rate limits count requests per IP address or account in memory only, never written down.',
-        `Every day the server backs up the database and the uploaded files and keeps each backup for ${BACKUP_KEEP_DAYS} days. Every day, the operator's computer also downloads an encrypted copy; the decryption key is not on the server. Deleted data therefore usually remains in these copies for up to ${BACKUP_KEEP_DAYS} days. If backups fail, the latest copy is kept until they work again. The secret that encrypts AI keys is not in the backups.`,
+        `Every day the server backs up the database and the uploaded files and keeps each backup for ${BACKUP_KEEP_DAYS} days. Deleted data may therefore remain in a backup for up to ${BACKUP_KEEP_DAYS} days. The secret that encrypts AI keys is not in the backups.`,
       ],
     },
     {
@@ -299,7 +299,7 @@ const PRIVACY_EN: LegalDoc = {
         'Official texts outside your personal Space, at any stage: they belong to the workspace.',
         'Community texts you published: they are public texts others read and link to, and their author shows as "Deleted account". To take them down, unpublish or delete them before deleting the account.',
         'The versions and review decisions you wrote on the texts that stay, and the audit log (with a line saying the account was deleted).',
-        `Backups: usually up to ${BACKUP_KEEP_DAYS} days, unless backups fail.`,
+        `Backups, until their ${BACKUP_KEEP_DAYS} days are up.`,
         'Share links, API tokens and invite links you made are revoked. Your name, email and picture are removed from the account: only a nameless row remains so the texts that stay keep an author.',
       ],
     },
@@ -407,7 +407,7 @@ const PRIVACY_ZH: LegalDoc = {
       items: [
         '所有流量都经过 Cloudflare（防护和加速）。网站可能使用 Cloudflare Web Analytics 统计页面浏览量；它不设置 Cookie，也不会在其他网站上追踪你。应用不展示广告，也不出售数据。',
         '网站服务器日志记录 IP 地址、浏览器、页面路径和时间；从不记录查询字符串或来源页面，分享链接和邀请链接的代码也从不进入日志。访问频率限制只在内存中按 IP 地址或账号计数，从不写入存储。',
-        `服务器每天备份数据库和上传的文件，每份备份保留 ${BACKUP_KEEP_DAYS} 天。运营者的电脑每天还会下载一份加密副本；解密密钥不在服务器上。因此，已删除的数据通常最多在这些副本中保留 ${BACKUP_KEEP_DAYS} 天。如果备份出错，最近的一份会保留到备份恢复正常为止。加密 AI 密钥所用的密钥不在备份中。`,
+        `服务器每天备份数据库和上传的文件，每份备份保留 ${BACKUP_KEEP_DAYS} 天。因此，已删除的数据可能在备份中最多保留 ${BACKUP_KEEP_DAYS} 天。加密 AI 密钥所用的密钥不在备份中。`,
       ],
     },
     {
@@ -431,7 +431,7 @@ const PRIVACY_ZH: LegalDoc = {
         '你个人空间之外的官方文章，无论处于哪个阶段：它们属于工作区。',
         '你发布的社区文章：它们是他人阅读和链接的公开文章，作者将显示为“已删除的账号”。如要撤下，请在删除账号前取消发布或删除。',
         '你在保留文章上写的版本和审核决定，以及审计日志（附有一条说明账号已删除的记录）。',
-        `备份：通常最多 ${BACKUP_KEEP_DAYS} 天，备份出错时除外。`,
+        `备份，直到其 ${BACKUP_KEEP_DAYS} 天保留期结束。`,
         '你创建的分享链接、API 令牌和邀请链接会被撤销。你的名称、邮箱和头像会从账号中移除：只保留一条无名记录，让保留的文章仍有作者。',
       ],
     },

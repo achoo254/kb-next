@@ -25,8 +25,6 @@ thiếu ở [research-261106-2158-kb-article-completeness.md](../reports/researc
 mục 5, API ở [`docs/admin-api.md`](../../../docs/admin-api.md#api-quản-trị-token). Các routine khác:
 [nightly-improvements](../../../../plans/dattqh/261101-2212-nightly-improvements/plan.md) trong `hoandat-app`.
 
-> **Routine lập kế hoạch cũng tạm dừng từ 06:28 ngày 01/12/2026** (chủ sở hữu quyết): `trig_01A85JoWPQGn9yduCYSDSycY` đổi `enabled` từ `true` sang `false`, giữ nguyên lịch và nội dung.
-
 > **Tạm dừng từ 22:20 ngày 30/11/2026** (chủ sở hữu quyết, để chuyển Knowledge Base vào Chat). Routine viết bài `trig_01Ky1HeNSVRdLQKBfH4DVHmQ` đổi `enabled` từ `true` sang `false`, giữ nguyên lịch và nội dung; chưa xoá. Lúc dừng, `content/queue` trống và còn 14 chủ đề `todo`. Bật lại thì đặt `enabled: true`, đồng thời đổi `KB_ROUTINE_PAUSED` trong `tieu-de-next` về `false`. Trong lúc tạm dừng, repo chỉ nhận bản vá lỗi, bảo mật và phần phục vụ việc chuyển.
 
 ## Quyết định (Jev chọn, 07/11/2026)
