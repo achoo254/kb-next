@@ -10,14 +10,14 @@ hơn (PaddleOCR, PP-StructureV3, VietOCR trên một VPS riêng) chờ có chi p
 
 ## Apache Tika trên `.65`
 
-Đã kiểm ngày 05/11/2026:
+Cập nhật ngày 01/12/2026: nâng lên 3.4.0 và chạy cách ly (user không có quyền, không có mạng). Cách cài, giới hạn và cách quay lại nằm ở tài liệu vận hành của workspace (`docs/tika.md`), không ở repo này.
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | Apache Tika server 2.9.3, bản standard |
+| Phiên bản | Apache Tika server 3.4.0, bản standard (trước 01/12/2026 là 2.9.3) |
 | Địa chỉ | loopback `127.0.0.1:9998` (`TIKA_URL`, mặc định đúng giá trị này) |
 | Dùng chung | nhiều app trên `.65` cùng gọi; kb không sở hữu, không restart |
-| Bộ nhớ | tiến trình fork, heap 512 MB |
+| Bộ nhớ | tiến trình fork, heap 512 MB; hết heap thì tiến trình con tự mở lại |
 | OCR | có `TesseractOCRParser`; tesseract 4.1.1, gói ngôn ngữ `eng` và `vie` (`vie` cài ngày 05/11/2026) |
 
 Vì Tika dùng chung và RAM của máy chật (khoảng 2,5 GB trống), kb chỉ gửi **một tệp một lúc**, tối đa 25 MB, và chia

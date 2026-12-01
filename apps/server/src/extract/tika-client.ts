@@ -1,5 +1,5 @@
 /**
- * Apache Tika server (2.9, shared on the host, loopback): a file's XHTML (`PUT /tika`, `Accept: text/html`), with OCR
+ * Apache Tika server (3.4, shared on the host, loopback): a file's XHTML (`PUT /tika`, `Accept: text/html`), with OCR
  * of PDF pages through Tika's Tesseract (`vie` only, hOCR so word confidences come back) when asked. Files over
  * MAX_FILE_BYTES are never sent. A refused connection or a 502–504 (Tika restarting, overloaded) is retried a few
  * times here; a timeout is not (the queue retries the whole job later). Nothing of a file's content is logged.
