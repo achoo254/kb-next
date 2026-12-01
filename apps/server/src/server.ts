@@ -74,13 +74,16 @@ console.log(`text extraction: Tika at ${config.tikaUrl}, files in ${config.files
 
 // The trash keeps a deleted document 30 days (C08): purged at start, then daily. Not on the mock seed (dev/E2E): its
 // trash is dated on the boards' fixed day (03/11/2026), which the real clock would purge out from under them.
-const trashPurge = config.startupSeed ? null : startTrashPurge(database.db, search?.sync ?? null, config.filesDir);
-console.log(`trash purge: ${trashPurge ? 'daily' : 'off (KB_SEED=mock keeps the boards’ trash)'}`);
+// Frozen (KB_WRITE_MODE): nothing deletes content either, or the copy moving into the chat app would miss it.
+const frozen = config.writeMode === 'frozen';
+console.log(`write mode: ${config.writeMode}`);
+const trashPurge = config.startupSeed || frozen ? null : startTrashPurge(database.db, search?.sync ?? null, config.filesDir);
+console.log(`trash purge: ${trashPurge ? 'daily' : frozen ? 'off (KB_WRITE_MODE=frozen)' : 'off (KB_SEED=mock keeps the boards’ trash)'}`);
 
 // Authors of approved texts unchanged for 180 days are told (C20), at start and then daily. Not on the mock seed:
 // the boards' inbox is the seed's own.
-const staleCheck = config.startupSeed ? null : startStaleCheck(database.db);
-console.log(`stale check: ${staleCheck ? 'daily' : 'off (KB_SEED=mock keeps the boards’ inbox)'}`);
+const staleCheck = config.startupSeed || frozen ? null : startStaleCheck(database.db);
+console.log(`stale check: ${staleCheck ? 'daily' : frozen ? 'off (KB_WRITE_MODE=frozen)' : 'off (KB_SEED=mock keeps the boards’ inbox)'}`);
 
 // Loopback only: nginx (production) and the web dev server proxy to it.
 const server = createApp({ config, db: database.db, search, userKeysSecret: userKeys.secret, extraction }).listen(config.port, '127.0.0.1', () => {

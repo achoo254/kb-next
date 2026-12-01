@@ -41,6 +41,7 @@ import { safeErrorText } from './log-error';
 import { searchRoutes } from './api/search-routes';
 import { shareRoutes } from './api/share-routes';
 import { publicPageRoutes } from './public-pages/public-pages';
+import { writeGate } from './write-mode';
 import { type TemplateLoader, defaultTemplateLoader, ogPageRoutes } from './share/og-page';
 import { type BilingualSummary, loadImportedSummaries } from './search/document-summaries';
 import type { SearchService } from './search/search-service';
@@ -122,6 +123,9 @@ export function createApp({
     await db.execute(sql`select 1`);
     res.set('Cache-Control', 'no-store').type('text/plain').send('ok');
   });
+
+  // KB_WRITE_MODE=frozen: every content write is refused ahead of every route (src/write-mode.ts).
+  app.use(writeGate(config.writeMode));
 
   // Other services on this host, over loopback only (no Origin, no session): ahead of every other route.
   app.use(internalRoutes({ db }));

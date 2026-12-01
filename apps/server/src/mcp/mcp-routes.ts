@@ -8,6 +8,7 @@
  * - 403 `insufficient_scope`: a token without a kb scope, or a tools/call of a tool whose scope it lacks (step-up).
  * - 429 `rate-limited`: more than `MCP_CALLS_PER_MINUTE` requests a minute from one account.
  * - 503 `mcp-unavailable` while sign-in is off; 503 `auth-unavailable` when the IdP's keys cannot be read.
+ * - KB_WRITE_MODE=frozen: a tools/call of a `kb:write` tool is a tool error `kb_frozen` (src/write-mode.ts).
  * - 405 for anything but POST (stateless: no server stream, no session to end); 400 for a batch or a non-JSON-RPC body.
  */
 import express, { type NextFunction, type Request, type Response, type Router } from 'express';
@@ -24,7 +25,8 @@ import { type AccessToken, verifyAccessToken } from './access-token';
 import { ConfirmTokens } from './confirm-token';
 import { answer, jsonRpcRequestOf, rpcError, toolNamed } from './mcp-server';
 import { MCP_PATH, mcpResourceOf, refuse, registerMetadataRoutes } from './resource-metadata';
-import { KB_SCOPES, type ToolContext } from './tool-kit';
+import { KB_SCOPES, SCOPE_WRITE, type ToolContext } from './tool-kit';
+import { frozenToolResult } from '../write-mode';
 
 /** Requests per minute per account: an agent reads a few texts per question. */
 export const MCP_CALLS_PER_MINUTE = 120;
@@ -127,6 +129,11 @@ export function mcpRoutes({ config, db, now, idp, search, sync, confirm = new Co
       if (tool && !token.scopes.has(tool.scope)) {
         const scopes = KB_SCOPES.filter((scope) => scope === tool.scope || token.scopes.has(scope));
         refuse(res, config, { status: 403, error: 'insufficient_scope', description: `Tool ${tool.name} needs the ${tool.scope} scope.`, scopes });
+        return;
+      }
+      // KB_WRITE_MODE=frozen: reading goes on, every write tool answers a tool error the agent can tell the user.
+      if (tool && tool.scope === SCOPE_WRITE && config.writeMode === 'frozen') {
+        res.json({ jsonrpc: '2.0', id, result: frozenToolResult() });
         return;
       }
     }

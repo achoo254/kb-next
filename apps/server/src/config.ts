@@ -57,6 +57,11 @@ const Env = z.object({
    * https://kb-office.hoandat.com; unset elsewhere (Office files open read-only as their extracted text).
    */
   OFFICE_EDITOR_ORIGIN: z.preprocess(emptyIsUnset, z.url().optional()),
+  /**
+   * `frozen` while the Knowledge Base moves into Chat: every content write is refused (web, admin API, MCP, and so the
+   * publishing queue); sign-in, sign-out and account deletion still run. Default `open`.
+   */
+  KB_WRITE_MODE: z.preprocess(emptyIsUnset, z.enum(['open', 'frozen']).default('open')),
   /** `mock`: load the dev seed (the mock's Spaces and documents) at startup, for E2E. Refused in production. */
   KB_SEED: z.preprocess(emptyIsUnset, z.enum(['mock']).optional()),
   /** IdP sub that owns the seed's personal Space and private documents (KB_SEED and `pnpm seed`). */
@@ -138,7 +143,11 @@ export interface ServerConfig {
   fileDelivery: 'x-accel' | 'node';
   /** Origin of the embedded Office editor (no trailing slash); null: no editor. */
   officeEditorOrigin: string | null;
+  /** KB_WRITE_MODE: `frozen` refuses every content write (src/write-mode.ts). */
+  writeMode: WriteMode;
 }
+
+export type WriteMode = 'open' | 'frozen';
 
 /** The seed's owner when SEED_OWNER_SUB is unset: the seed admin. */
 export const DEFAULT_SEED_OWNER_SUB = 'seed:dat';
@@ -223,5 +232,6 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     filesDir: e.FILES_DIR ?? (production ? PRODUCTION_FILES_DIR : DEV_FILES_DIR),
     fileDelivery: e.FILE_DELIVERY ?? (production ? 'x-accel' : 'node'),
     officeEditorOrigin: editorUrl?.origin ?? null,
+    writeMode: e.KB_WRITE_MODE,
   };
 }
