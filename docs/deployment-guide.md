@@ -382,5 +382,15 @@ ssh <alias> 'cd /var/www/kb && ls -1dt releases/*/'
 ssh <alias> 'cd /var/www/kb && ln -sfn releases/<bản trước> current && systemctl restart kb-server'
 ```
 
+Từ 02/12/2026 KB đã khoá ghi để chuyển sang Chat, và DB cũng khoá ghi: role `kb` không còn quyền INSERT, UPDATE,
+DELETE hay TRUNCATE trên các bảng nội dung (`documents`, `document_versions`, `collections`, `spaces`, `files`,
+`comments`, `canvases`, `chunks`, `links`, `share_links`, `invite_links`, `space_captions`, `journey_steps`,
+`memory_undos`). Vì vậy quay về một release cũ hơn `34f4b86` (bản chưa biết `KB_WRITE_MODE`) cũng không ghi được nội
+dung. Phiên, tài khoản, nhật ký và hàng đợi `extract_jobs` vẫn ghi được. Riêng `extract_jobs` phải giữ quyền ghi, vì
+tiến trình trích văn bản cập nhật bảng này lúc khởi động; thiếu quyền là server không lên. Xoá tài khoản sẽ lỗi ở
+`files` và `share_links`. Migration ghi dữ liệu vào các bảng trên cũng sẽ lỗi; migration chỉ đổi cấu trúc thì vẫn chạy,
+vì `kb` vẫn là chủ bảng. Mở lại (chỉ khi huỷ việc chuyển): `GRANT INSERT, UPDATE, DELETE, TRUNCATE ON <các bảng trên> TO
+kb` bằng user `postgres`.
+
 Gỡ hẳn: `systemctl disable --now kb-server`, xoá `/etc/nginx/conf.d/kb.hoandat.com.conf` (`nginx -t`, reload), xoá cặp
 `KB_WEB_*` khỏi `.env` của IdP rồi reload IdP, xoá bản ghi DNS. Database `kb` giữ lại cho đến khi chắc chắn.
