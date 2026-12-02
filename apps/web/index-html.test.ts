@@ -17,6 +17,14 @@ describe('index.html', () => {
     expect(html).toContain('<script type="module" src="/src/main.tsx"></script>');
   });
 
+  it('has its own page for offline copies, with no inline script and not indexed', () => {
+    const html = readFileSync(file('./offline-migration.html'), 'utf8');
+    expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/);
+    expect(html).toContain('<script type="module" src="/src/offline-migration/main.tsx"></script>');
+    expect(html).toContain('<meta name="robots" content="noindex, nofollow" />');
+    expect(html).toContain('<meta name="referrer" content="no-referrer" />');
+  });
+
   it('sends no Referer (share links carry their token in the address)', () => {
     expect(readFileSync(file('./index.html'), 'utf8')).toContain('<meta name="referrer" content="no-referrer" />');
   });
@@ -41,11 +49,25 @@ describe('robots.txt', () => {
 describe('nginx site', () => {
   const conf = (): string => readFileSync(file('../../infra/nginx/kb.hoandat.com.conf'), 'utf8');
 
-  it('sends one CSP where it serves the page, with scripts from the site and Cloudflare Web Analytics only', () => {
+  it('sends one CSP where it serves the app, with scripts from the site and Cloudflare Web Analytics only', () => {
     // The share-link page comes from the server, which sends the same CSP (apps/server/src/share/og-page.test.ts).
-    const policies = conf().match(/add_header Content-Security-Policy "[^"]*"/g) ?? [];
+    const app = conf().slice(conf().indexOf('    location / {'));
+    const policies = app.match(/add_header Content-Security-Policy "[^"]*"/g) ?? [];
     expect(policies.length).toBe(1);
     expect(policies[0]).toContain("script-src 'self' https://static.cloudflareinsights.com;");
+    expect(conf().match(/add_header Content-Security-Policy "[^"]*"/g)).toHaveLength(2);
+  });
+
+  it('serves the offline migration page alone, never framed, scripts and requests to this site only', () => {
+    const block = /location = \/offline-migration\.html \{([^}]*)\}/.exec(conf())?.[1] ?? '';
+    const csp = /Content-Security-Policy "([^"]*)"/.exec(block)?.[1] ?? '';
+    expect(csp).toContain("script-src 'self';");
+    expect(csp).toContain("connect-src 'self';");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).not.toContain('cloudflareinsights');
+    expect(block).toContain('add_header X-Frame-Options "DENY" always;');
+    expect(block).toContain('add_header Cross-Origin-Opener-Policy "same-origin" always;');
+    expect(block).toContain('try_files $uri =404;');
   });
 
   it('keeps share links (the page and the API that opens one) out of the access log and logs no Referer or query string', () => {

@@ -81,6 +81,14 @@ export function brandFiles(brand: KbBrand): ReadonlyMap<string, () => Buffer | s
   ]);
 }
 
+/** The offline migration page: no link preview, manifest or description, it is not a page to share or install. */
+export const OFFLINE_MIGRATION_HTML = 'offline-migration.html';
+
+/** A page other than index.html: only its brand name filled in. */
+export function renderPlainHtml(html: string, brand: KbBrand): string {
+  return html.replaceAll('%APP_NAME%', escapeHtml(brand.appName));
+}
+
 /** index.html with the brand name filled in and the brand head tags added. */
 export function renderIndexHtml(html: string, brand: KbBrand): string {
   if (!html.includes(SVG_FAVICON_LINK)) throw new Error(`brand: index.html must contain ${SVG_FAVICON_LINK}`);
@@ -114,7 +122,10 @@ export function brandAssets(): Plugin {
   const files = brandFiles(brand);
   return {
     name: 'kb-brand-assets',
-    transformIndexHtml: { order: 'pre', handler: (html) => renderIndexHtml(html, brand) },
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html, ctx) => (ctx.filename.endsWith(OFFLINE_MIGRATION_HTML) ? renderPlainHtml(html, brand) : renderIndexHtml(html, brand)),
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = req.url?.split('?')[0]?.slice(1) ?? '';

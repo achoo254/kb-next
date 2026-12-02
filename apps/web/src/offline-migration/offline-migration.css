@@ -1,0 +1,128 @@
+/* The offline migration page (offline-migration-page.tsx): one plain reading column on the page colour, no board,
+   no landscape. Colours from tokens.css only; below 640px the column takes the window's width. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.migrate {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.migrate p {
+  margin: 0;
+}
+
+.migrate a {
+  color: var(--c-link);
+}
+
+.migrate-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.migrate-account {
+  font-weight: 600;
+}
+
+.migrate-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+  background: var(--c-surface-solid);
+}
+
+.migrate-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.migrate-groups {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.migrate-groups label,
+.migrate-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+}
+
+.migrate-groups input,
+.migrate-confirm input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--c-primary);
+}
+
+.migrate-group-name {
+  font-weight: 600;
+}
+
+.migrate-file {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.migrate-file input {
+  color: var(--c-text);
+}
+
+.migrate-muted {
+  color: var(--c-text-sub);
+}
+
+.migrate-ok {
+  color: var(--c-success-text);
+}
+
+.migrate-warn {
+  color: var(--c-warn-text);
+}
+
+.migrate :focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .migrate {
+    padding-top: var(--space-5);
+  }
+
+  .migrate-card {
+    padding: var(--space-4);
+  }
+}

@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { brandAssets } from './vite-brand.ts';
 
@@ -16,5 +17,12 @@ export default defineConfig({
     // fall back to a system font.
     assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
     sourcemap: true,
+    // Two pages: the app, and the offline migration page (its own entry, so it can outlive the app on this domain).
+    rolldownOptions: {
+      input: {
+        main: fileURLToPath(new URL('index.html', import.meta.url)),
+        'offline-migration': fileURLToPath(new URL('offline-migration.html', import.meta.url)),
+      },
+    },
   },
 });

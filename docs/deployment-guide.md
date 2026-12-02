@@ -319,6 +319,35 @@ Một lần (và mỗi lần nâng bản editor), theo [office-editor.md](office
 Kiểm: mở một docx ở C11, bấm "Mở để sửa", sửa, "Lưu" thì C17 có phiên bản mới; tắt mạng, sửa, lưu (báo "Đã lưu trên
 máy"), bật mạng thì bản đó lên server (H04 `/sync` hết hàng chờ).
 
+## Trang chuyển bản ngoại tuyến
+
+`https://kb.hoandat.com/offline-migration.html` (giữ nguyên địa chỉ này). Trang tĩnh riêng, không cần đăng nhập, không
+hiện nội dung chia sẻ, không nạp app: mã ở [`apps/web/src/offline-migration/`](../apps/web/src/offline-migration),
+entry thứ hai của Vite ([`apps/web/offline-migration.html`](../apps/web/offline-migration.html)). Đây là trang duy nhất
+được chạy script trên tên miền này khi tên miền chuyển sang trang chia sẻ, cho tới khi gỡ hẳn KB.
+
+Trang cứu bản nháp mà trình soạn cũ còn để trong IndexedDB của trình duyệt (`kb-editor` kho `drafts`, `kb-office` kho
+`files`), làm trên từng trình duyệt và thiết bị:
+
+1. Hỏi `GET /api/session` để biết tài khoản (lỗi hay chưa đăng nhập thì mọi bản là "không rõ chủ"; link Đăng nhập đi
+   thẳng `/auth/login`, không mở app). Mở từng database **không ghi phiên bản**: kiểm `indexedDB.databases()` trước,
+   huỷ mọi lần nâng cấp, nên không tạo database mới và không đụng `kb-office` v1 (không dùng lại `office-store.ts`, mã
+   đó xoá kho v1 khi nâng lên v2).
+2. Đọc từng bản ghi gốc rồi mới chia nhóm: của tài khoản này, tài khoản khác, không rõ chủ, hỏng, không đọc được. Đọc
+   thiếu bất cứ gì thì báo **chưa rõ**; chỉ khi đọc hết mà trống mới báo "không thấy bản nào trong trình duyệt này".
+3. Chỉ **tải về** một tệp JSON (`kb-offline-export` v1: bản ghi gốc dạng JSON có kiểu, mỗi bản kèm SHA-256 và `userId`
+   gốc, không tự gán chủ), để sau này nhập vào Chat thành bản riêng. Trang không gửi gì lên server, nên khoá ghi
+   (`KB_WRITE_MODE=frozen`, 423) không ảnh hưởng.
+4. Người dùng chọn lại tệp vừa tải; trang kiểm mã băm và so với trình duyệt.
+5. Xoá kho cũ chỉ khi người dùng xác nhận trên thiết bị đó, và chỉ khi **trong cùng một transaction ghi** kho còn đúng
+   các bản trong tệp. Khác một bản (mới, đổi hay mất) thì huỷ transaction, không xoá, báo tải lại.
+
+Header: hiện trang đi qua `location /` (CSP `frame-ancestors 'none'`, `script-src 'self'`, `connect-src 'self'`).
+[`infra/nginx/kb.hoandat.com.conf`](../infra/nginx/kb.hoandat.com.conf) có thêm khối `location = /offline-migration.html`
+chặt hơn (không Cloudflare Web Analytics, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`,
+`X-Robots-Tag: noindex`); khối này chỉ lên máy chủ khi chạy `deploy.sh setup`. Kiểm:
+`curl -sI https://kb.hoandat.com/offline-migration.html` trả 200 và có `frame-ancestors 'none'`.
+
 ## Sao lưu và khôi phục
 
 Hằng ngày 02:40, `/etc/cron.d/kb-backup` chạy [`infra/backup-kb.sh`](../infra/backup-kb.sh) (bản trên server:
