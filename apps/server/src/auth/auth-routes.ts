@@ -89,7 +89,9 @@ export function authRoutes({ config, db, idp, now }: AuthRoutesOptions): Router 
     const session = token ? await findSession(db, token, now()) : null;
     const user = session ? await findProfile(db, session.userId) : null;
     // `id`: the account's id, so the browser keeps each account's offline Office drafts apart (office-store.ts).
-    res.set('Cache-Control', 'no-store').json(user && session ? { signedIn: true, signInAvailable: auth !== null, user: { ...user, id: session.userId } } : { signedIn: false, signInAvailable: auth !== null });
+    // `writeMode`: while `frozen` the web app leaves the drafts kept in the browser alone (apps/web api/write-mode.ts).
+    const base = { signInAvailable: auth !== null, writeMode: config.writeMode };
+    res.set('Cache-Control', 'no-store').json(user && session ? { signedIn: true, ...base, user: { ...user, id: session.userId } } : { signedIn: false, ...base });
   });
 
   router.get('/auth/login', signInLimit, async (req, res) => {

@@ -62,7 +62,10 @@ describe('a frozen server', () => {
 
   it('signs in, reads, refuses writes, and signs out', async () => {
     const session = await signIn(server);
-    expect((await api(server, '/api/session', { cookie: session })).status).toBe(200);
+    const info = await api(server, '/api/session', { cookie: session });
+    expect(info.status).toBe(200);
+    // The web app reads it to leave the drafts kept in the browser alone.
+    expect(await info.json()).toMatchObject({ signedIn: true, writeMode: 'frozen' });
     expect((await api(server, `/api/documents/${publicDoc}`, { cookie: session })).status).toBe(200);
     const writes: Array<[string, string, unknown]> = [
       ['POST', '/api/documents', { title: 'x', body: 'y' }],

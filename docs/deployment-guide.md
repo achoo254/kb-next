@@ -120,7 +120,7 @@ chép thành file env của `apps/server`.
 | `FILE_DELIVERY` | không cần đặt: production mặc định `x-accel` (nginx gửi tệp, mục Tệp tải lên); `node` chỉ dùng khi không có nginx phía trước (dev, test) |
 | `OFFICE_EDITOR_ORIGIN` | không cần đặt: production mặc định `https://kb-office.hoandat.com`; phải `https` và khác origin của kb. **Phải trùng** origin trong `frame-src` của CSP ở `infra/nginx/kb.hoandat.com.conf` và `frame-ancestors` của `infra/nginx/kb-office.hoandat.com.conf`: đổi một chỗ mà không đổi chỗ kia thì khung editor bị chặn ([office-editor.md](office-editor.md)) |
 | `KB_SEED` | không đặt: chỉ dùng khi dev/E2E (`mock` nạp dữ liệu mẫu lúc khởi động); production từ chối khởi động nếu có |
-| `KB_WRITE_MODE` | không đặt (`open`) khi dùng bình thường. `frozen` chỉ đặt lúc chuyển KB sang Chat: mọi lệnh ghi nội dung (web, API quản trị, nên cả `publish-queue`, và công cụ ghi của MCP) trả 423 `kb-frozen` hoặc lỗi công cụ `kb_frozen`; đăng nhập, đăng xuất, đăng xuất từ IdP và thông báo xoá tài khoản vẫn chạy; dọn thùng rác và kiểm bài cũ hằng ngày tắt. Các bước chuyển nằm trong hướng dẫn nhập của `chat-next` |
+| `KB_WRITE_MODE` | không đặt (`open`) khi dùng bình thường. `frozen` chỉ đặt lúc chuyển KB sang Chat: mọi lệnh ghi nội dung (web, API quản trị, nên cả `publish-queue`, và công cụ ghi của MCP) trả 423 `kb-frozen` hoặc lỗi công cụ `kb_frozen`; đăng nhập, đăng xuất, đăng xuất từ IdP và thông báo xoá tài khoản vẫn chạy; dọn thùng rác và kiểm bài cũ hằng ngày tắt. `GET /api/session` trả `writeMode`; web app chỉ mở kho `kb-office`, `kb-editor` trong trình duyệt khi thấy `open` (lỗi hay thiếu trường đều tính là `frozen`), nên khi khoá thì không đồng bộ, không lưu nháp, không nâng cấp hay xoá kho, và hiện một dòng dẫn tới trang chuyển bản ngoại tuyến. Các bước chuyển nằm trong hướng dẫn nhập của `chat-next` |
 | `SIGN_IN_LIMIT_PER_15_MIN` | không đặt (mặc định 100 lần bắt đầu đăng nhập / 15 phút / địa chỉ): chỉ E2E nâng lên vì mỗi bài kiểm đăng nhập lại; production từ chối khởi động nếu có |
 
 Thiếu biến bắt buộc hay sai dạng thì server từ chối khởi động, log nêu tên biến (không bao giờ in giá trị).
@@ -341,6 +341,9 @@ Trang cứu bản nháp mà trình soạn cũ còn để trong IndexedDB của t
 4. Người dùng chọn lại tệp vừa tải; trang kiểm mã băm và so với trình duyệt.
 5. Xoá kho cũ chỉ khi người dùng xác nhận trên thiết bị đó, và chỉ khi **trong cùng một transaction ghi** kho còn đúng
    các bản trong tệp. Khác một bản (mới, đổi hay mất) thì huỷ transaction, không xoá, báo tải lại.
+
+Khi `KB_WRITE_MODE=frozen`, app thường không mở hai kho này (mục Biến môi trường), nên mở trang nào của KB trước cũng
+không làm đổi bản nháp chưa cứu.
 
 Header: hiện trang đi qua `location /` (CSP `frame-ancestors 'none'`, `script-src 'self'`, `connect-src 'self'`).
 [`infra/nginx/kb.hoandat.com.conf`](../infra/nginx/kb.hoandat.com.conf) có thêm khối `location = /offline-migration.html`

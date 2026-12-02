@@ -248,6 +248,9 @@ export const vi = {
   'topActions.inboxUnread': 'Thông báo, {count} chưa đọc',
   'topActions.search': 'Tìm nhanh và chạy lệnh (⌘K)',
 
+  'frozen.label': 'Thông báo chuyển sang Chat',
+  'frozen.notice': '{app} đang chuyển vào Chat và chỉ còn đọc. Bản nháp còn trong trình duyệt này được giữ nguyên.',
+  'frozen.link': 'Cứu bản nháp',
   'migrate.title': 'Chuyển bản ngoại tuyến',
   'migrate.intro': '{app} đang chuyển vào Chat và không nhận thay đổi nữa. Trình duyệt này có thể còn bản nháp chưa lên máy chủ. Trang này chỉ đọc chúng trên máy bạn, không gửi đi đâu.',
   'migrate.device': 'Làm việc này trên từng trình duyệt và thiết bị bạn đã dùng {app}, kể cả ứng dụng đã cài.',
@@ -552,6 +555,9 @@ export const en: Messages = {
   'topActions.inboxUnread': 'Notifications, {count} unread',
   'topActions.search': 'Quick search and commands (⌘K)',
 
+  'frozen.label': 'Moving into Chat',
+  'frozen.notice': '{app} is moving into Chat and is read-only. Drafts still in this browser are kept as they are.',
+  'frozen.link': 'Rescue drafts',
   'migrate.title': 'Move offline copies',
   'migrate.intro': '{app} is moving into Chat and takes no more changes. This browser may still hold drafts the server never got. This page only reads them on your device and sends nothing anywhere.',
   'migrate.device': 'Do this in every browser and on every device where you used {app}, installed apps included.',
@@ -853,6 +859,9 @@ export const zhCN: Messages = {
   'topActions.inboxUnread': '通知，{count} 条未读',
   'topActions.search': '快速搜索和命令（⌘K）',
 
+  'frozen.label': '迁入 Chat 通知',
+  'frozen.notice': '{app} 正在迁入 Chat，现在只读。此浏览器中的草稿保持原样。',
+  'frozen.link': '救回草稿',
   'migrate.title': '迁移离线副本',
   'migrate.intro': '{app} 正在迁入 Chat，已不再接受修改。此浏览器可能还有未上传到服务器的草稿。本页只在你的设备上读取它们，不会发送到任何地方。',
   'migrate.device': '请在每个用过 {app} 的浏览器和设备上（包括已安装的应用）都做一次。',

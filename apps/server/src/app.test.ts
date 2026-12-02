@@ -23,7 +23,7 @@ describe('without sign-in configured', () => {
   });
 
   it('reports sign-in as unavailable and sends /auth/login back with a notice', async () => {
-    expect(await (await fetch(`${server.origin}/api/session`)).json()).toEqual({ signedIn: false, signInAvailable: false });
+    expect(await (await fetch(`${server.origin}/api/session`)).json()).toEqual({ signedIn: false, signInAvailable: false, writeMode: 'open' });
     const res = await fetch(`${server.origin}/auth/login?return=/`, { redirect: 'manual' });
     expect(location(res)).toBe('/?login=unavailable');
   });
@@ -54,6 +54,7 @@ describe('signed in through the hoandat.com account', () => {
     expect(await (await api(server, '/api/session', { cookie: session })).json()).toEqual({
       signedIn: true,
       signInAvailable: true,
+      writeMode: 'open',
       // `id`: the account's own id (the browser keeps each account's offline drafts apart by it); the display
       // settings paint the app at once (H03).
       user: {

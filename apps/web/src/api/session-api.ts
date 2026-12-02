@@ -19,7 +19,16 @@ const SessionUserSchema = z.object({
 });
 export type SessionUser = z.infer<typeof SessionUserSchema>;
 
-const SessionSchema = z.object({ signedIn: z.boolean(), signInAvailable: z.boolean(), user: z.optional(SessionUserSchema) });
+/** The server's KB_WRITE_MODE (api/write-mode.ts); absent from an older server. */
+export const WRITE_MODES = ['open', 'frozen'] as const;
+export type WriteMode = (typeof WRITE_MODES)[number];
+
+const SessionSchema = z.object({
+  signedIn: z.boolean(),
+  signInAvailable: z.boolean(),
+  writeMode: z.optional(z.enum(WRITE_MODES)),
+  user: z.optional(SessionUserSchema),
+});
 export type SessionInfo = z.infer<typeof SessionSchema>;
 
 export type SessionState = { status: 'loading' } | ({ status: 'ready' } & SessionInfo);

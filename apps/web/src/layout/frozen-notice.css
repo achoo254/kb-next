@@ -1,0 +1,20 @@
+/* The frozen notice (frozen-notice.tsx): one solid line at the foot of the window, above every screen. */
+.frozen-notice {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
+  background: var(--c-surface-solid);
+  border-top: 1px solid var(--c-border);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.frozen-notice a {
+  color: var(--c-link);
+  font-weight: 600;
+}

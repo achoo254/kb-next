@@ -8,10 +8,12 @@ import './ui/tokens.css';
 import './ui/app.css';
 import { type ReactNode, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { localStoresAllowed } from './api/write-mode';
 import { RoutedApp } from './app';
 import { I18nProvider } from './i18n/i18n';
 import { installBoardZoom } from './layout/board-zoom';
 import { keepFirstPage } from './layout/first-page';
+import { FrozenNotice } from './layout/frozen-notice';
 import { installOfficeSync } from './pages/office-sync';
 import { applyPrefs, readStoredPrefs } from './ui/display-prefs';
 import { applyReaderTextSize, readStoredReaderTextSize } from './ui/reader-text-size';
@@ -27,8 +29,11 @@ async function devKit(pathname: string): Promise<ReactNode | null> {
 installBoardZoom();
 applyPrefs(readStoredPrefs());
 applyReaderTextSize(readStoredReaderTextSize());
-// Office drafts kept in this browser go to the server now and whenever the connection comes back.
-installOfficeSync();
+// Office drafts kept in this browser go to the server now and whenever the connection comes back; never while the
+// knowledge base is frozen, when they wait untouched for /offline-migration.html.
+void localStoresAllowed().then((allowed) => {
+  if (allowed) installOfficeSync();
+});
 
 const root = document.getElementById('root');
 if (!root) throw new Error('#root missing from index.html');
@@ -37,7 +42,10 @@ const pathname = window.location.pathname;
 void devKit(pathname).then((kit) => {
   createRoot(root).render(
     <StrictMode>
-      <I18nProvider>{kit ?? <RoutedApp />}</I18nProvider>
+      <I18nProvider>
+        {kit ?? <RoutedApp />}
+        <FrozenNotice />
+      </I18nProvider>
     </StrictMode>,
   );
 });

@@ -16,6 +16,7 @@
  *   transaction that deletes it; a draft is never evicted; H04 warns past NEAR_SHARE of what may be used.
  */
 import type { FileKind, ServerVersion } from '../api/files-api';
+import { localStoresAllowed } from '../api/write-mode';
 
 export type OfficeEntryState = 'synced' | 'draft' | 'conflict' | 'failed';
 
@@ -63,7 +64,13 @@ let opening: Promise<IDBDatabase | null> | null = null;
 
 function openDb(): Promise<IDBDatabase | null> {
   if (opening) return opening;
-  opening = new Promise((resolve) => {
+  // While the knowledge base is frozen the store is left exactly as it is, for /offline-migration.html (api/write-mode.ts).
+  opening = localStoresAllowed().then((allowed) => (allowed ? openStore() : null));
+  return opening;
+}
+
+function openStore(): Promise<IDBDatabase | null> {
+  return new Promise((resolve) => {
     if (typeof indexedDB === 'undefined') {
       resolve(null);
       return;
@@ -88,7 +95,6 @@ function openDb(): Promise<IDBDatabase | null> {
     };
     request.onblocked = () => resolve(null);
   });
-  return opening;
 }
 
 const STATES: ReadonlySet<string> = new Set(['synced', 'draft', 'conflict', 'failed']);

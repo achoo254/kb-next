@@ -5,6 +5,7 @@
  * offline. Without IndexedDB (a private window that blocks it) the editor still saves to the server.
  */
 import type { EditableDocument, Planet } from '../api/authoring-api';
+import { localStoresAllowed } from '../api/write-mode';
 import { currentAccountId } from './office-account';
 
 export interface EditorDraft {
@@ -31,7 +32,13 @@ let opening: Promise<IDBDatabase | null> | null = null;
 
 function openDb(): Promise<IDBDatabase | null> {
   if (opening) return opening;
-  opening = new Promise((resolve) => {
+  // While the knowledge base is frozen the store is left exactly as it is, for /offline-migration.html (api/write-mode.ts).
+  opening = localStoresAllowed().then((allowed) => (allowed ? openStore() : null));
+  return opening;
+}
+
+function openStore(): Promise<IDBDatabase | null> {
+  return new Promise((resolve) => {
     if (typeof indexedDB === 'undefined') {
       resolve(null);
       return;
@@ -54,7 +61,6 @@ function openDb(): Promise<IDBDatabase | null> {
     };
     request.onblocked = () => resolve(null);
   });
-  return opening;
 }
 
 function isDraft(value: unknown, id: string): value is EditorDraft {
