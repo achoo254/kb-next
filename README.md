@@ -2,7 +2,7 @@
 
 > **Đã ngừng (03/12/2026).** Knowledge Base đã chuyển hẳn vào Chat (`chat-next`, mục Knowledge); `kb.hoandat.com` là trang chia sẻ
 > của Chat. Máy chủ, database và Meilisearch của repo này đã gỡ khỏi server, client `kb-web` trên IdP đã tắt, CI và deploy đã tắt.
-> Repo giữ lại để tra lịch sử; `kb-office` (trình sửa Office Chat nhúng) vẫn chạy từ repo này tới khi chuyển sang Chat.
+> Repo giữ lại để tra lịch sử. Trình sửa `kb-office` đã chuyển sang `chat-next` (`docs/kb-office.md`).
 
 Thư mục repo: `kb-next` (tên hiển thị lấy từ [`brand.config.json`](brand.config.json), không có hậu tố `-next`).
 Chạy tại `https://kb.hoandat.com`, thuộc hệ sinh thái hoandat.com.
