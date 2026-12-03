@@ -90,6 +90,21 @@ ssh <alias> 'ln -sfn /var/www/kb-office/releases/v0.0.9 /var/www/kb-office/curre
 `dist/` khoảng 556 MB; giữ bản trước để quay lại bằng cách trỏ `current` về nó. Nâng bản: chạy lại spike
 (`open-buffer` → sửa → `save` → kiểm zip) trước khi trỏ `current` sang bản mới.
 
+#### Bản vá trên bản build (đang chạy `v0.0.9-r2`)
+
+Hai bản `-rN` là bản build `v0.0.9` (hardlink, `cp -al`) với vài tệp viết lại thành inode mới. Khi nâng bản build phải
+làm lại các bản vá còn cần:
+
+- `-r1` (03/12/2026): đổi `CACHE_VERSION` trong `sw.js` để trình duyệt bỏ `/editor` đã cache kèm header cũ.
+- `-r2` (03/12/2026): trong `sdkjs/common/AllFonts.js`, dòng `Calibri` chỉ có kiểu thường
+  (`["Calibri",115,0,-1,-1,-1,-1,-1,-1]`), nên chữ Calibri đậm hoặc nghiêng (tiêu đề Word mặc định) bị thay bằng phông
+  ký hiệu OpenSymbol và hiện ký tự lạ. Sửa thành bộ tệp của Carlito (`["Calibri",115,0,114,0,112,0,113,0]`), chỉ đổi
+  dòng đó: `font_selection` tham chiếu phông theo thứ tự trong bảng, nên không chèn hay xoá dòng. Kèm đổi
+  `CACHE_VERSION` và `VENDOR_VERSION` trong `sw.js` để service worker cài lại cache runtime.
+- `AllFonts.js` có `Cache-Control: max-age=14400`: service worker cài trong 4 giờ sau khi đổi bản có thể lấy bản cũ từ
+  HTTP cache của trình duyệt vào cache runtime mới. Trình duyệt nào còn thấy chữ lạ thì mở
+  `https://kb-office.hoandat.com/` và xoá dữ liệu trang của origin đó.
+
 
 ## Dung lượng tải lần đầu
 
