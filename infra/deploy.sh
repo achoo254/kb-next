@@ -2,16 +2,16 @@
 # Build Knowledge Base locally and release it to the shared server (.65), by hand (every push to main also deploys
 # through .github/workflows/deploy.yml).
 #
-#   SSH_TARGET=<ssh host alias> [SSH_OPTS="-F <ssh_config>"] bash infra/deploy.sh setup     # first time; unit or nginx change
+#   SSH_TARGET=<ssh host alias> [SSH_OPTS="-F <ssh_config>"] bash infra/deploy.sh setup     # first time; unit change
 #   SSH_TARGET=<ssh host alias> [SSH_OPTS="-F <ssh_config>"] bash infra/deploy.sh           # release
 #
-# setup: system user `kb`, directories, the systemd unit and the nginx site (nginx -t before reload, the
-#   previous file restored on failure). /etc/kb/production.env must already exist (docs/deployment-guide.md).
+# setup: system user `kb`, directories and the systemd unit (the nginx site is chat-next's now).
+#   /etc/kb/production.env must already exist (docs/deployment-guide.md).
 #   A changed unit restarts the running service.
 # release: refuses a dirty working tree; gates + build here, upload to /var/www/kb/ci-incoming/<release-id>
 #   (YYYYMMDD-HHMMSS-<sha12>), then run /usr/local/sbin/kb-activate-incoming <release-id>
 #   (infra/activate-incoming.sh), the same switch every push to main runs through .github/workflows/deploy.yml:
-#   releases/<release-id>, `current`, restart kb-server, /healthz on loopback and https://kb.hoandat.com/
+#   releases/<release-id>, `current`, restart kb-server, /healthz on loopback and the offline migration page
 #   through the origin; on failure `current` goes back to the previous release, the service restarts, and the
 #   script exits 1. The five newest releases stay; manual rollback: docs/deployment-guide.md.
 # setup and release both upload infra/ and reinstall /usr/local/sbin/kb-activate-incoming first.
@@ -60,18 +60,9 @@ if ! cmp -s $remote/infra/kb-server.service \$unit; then
 	echo "unit installed"
 fi
 systemctl enable kb-server >/dev/null
-conf=/etc/nginx/conf.d/$host.conf
-if ! cmp -s $remote/infra/nginx/$host.conf \$conf; then
-	if [ -f \$conf ]; then cp \$conf \$conf.prev; fi
-	cp $remote/infra/nginx/$host.conf \$conf
-	if ! nginx -t; then
-		if [ -f \$conf.prev ]; then mv \$conf.prev \$conf; else rm -f \$conf; fi
-		echo "nginx -t failed: config restored, nothing reloaded" >&2
-		exit 1
-	fi
-	systemctl reload nginx
-	echo "nginx site installed and reloaded"
-fi
+# The nginx site of this host is no longer this repo's: since the knowledge base moved into Chat, chat-next
+# installs kb.hoandat.com.conf (its share site, which still routes the offline migration page, the account
+# deletion and back-channel logout notices here). infra/nginx/kb.hoandat.com.conf stays only for a rollback.
 EOF
 }
 

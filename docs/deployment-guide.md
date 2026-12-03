@@ -5,6 +5,11 @@ Runbook deploy của repo này. Chạy trên production từ 04/11/2026. Quy t�
 hay user máy chủ vào đây; dùng alias SSH (`SSH_TARGET`) và placeholder như `<SERVER_65_IP>`, `<SSH_PORT>`.
 `pnpm check:public` (trong `pnpm lint`) chặn địa chỉ IP và cổng SSH viết ra trong repo.
 
+> **Từ 03/12/2026 host này là trang chia sẻ của Chat** (Knowledge Base đã chuyển vào Chat). Nginx của host do `chat-next` cài
+> (`infra/chat/nginx/kb.hoandat.com.conf`); conf trong repo này không còn được `deploy.sh setup` cài, chỉ giữ để quay lại.
+> `kb-server` vẫn chạy tới khi gỡ, chỉ còn nhận thông báo xoá tài khoản, backchannel logout và phục vụ
+> `/offline-migration.html`. Bước kiểm deploy gọi trang đó thay cho `/`. Các mục nginx bên dưới là lịch sử.
+
 ## Kiến trúc chạy
 
 | Phần | Ở đâu |

@@ -9,11 +9,11 @@
 # only plain files and directories with the web app, the server bundle and the
 # migrations, then becomes
 # releases/<id> and `current`. kb-server restarts and
-# /healthz (loopback) and https://kb.hoandat.com/ (origin) are checked; on
+# /healthz (loopback) and https://kb.hoandat.com/offline-migration.html (origin;
+# the host is Chat's share site now, which serves that page from `current`) are checked; on
 # failure `current` goes back to the previous release, the service restarts and
 # the script exits 1. The five newest releases stay. The release id is written
-# to apps/web/dist/RELEASE, so https://kb.hoandat.com/RELEASE tells which
-# release is served. nginx, the unit and these scripts are never taken from the
+# to apps/web/dist/RELEASE. nginx, the unit and these scripts are never taken from the
 # upload: they change only through `deploy.sh setup`.
 set -euo pipefail
 ROOT=/var/www/kb
@@ -68,11 +68,11 @@ origin_ok() {
 	local code=""
 	# Right after a reload old nginx workers can still answer; give them a moment.
 	for _ in 1 2 3 4 5; do
-		code="$(curl -sk -o /dev/null -w '%{http_code}' --resolve "$HOST:443:127.0.0.1" "https://$HOST/")"
+		code="$(curl -sk -o /dev/null -w '%{http_code}' --resolve "$HOST:443:127.0.0.1" "https://$HOST/offline-migration.html")"
 		[ "$code" = 200 ] && return 0
 		sleep 1
 	done
-	echo "origin https://$HOST/ -> $code" >&2
+	echo "origin https://$HOST/offline-migration.html -> $code" >&2
 	return 1
 }
 
@@ -88,6 +88,6 @@ if ! healthy || ! origin_ok; then
 	fi
 	exit 1
 fi
-echo "healthz ok, origin 200: kb.hoandat.com now serves $ID"
+echo "healthz ok, origin 200: kb-server and the offline migration page now run $ID"
 # shellcheck disable=SC2012 # release names are plain stamps
 ls -1dt releases/*/ | tail -n +6 | xargs -r rm -rf

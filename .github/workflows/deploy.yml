@@ -133,11 +133,8 @@ jobs:
           ssh "$TARGET" "sudo -n /usr/local/sbin/kb-activate-incoming $RELEASE_ID"
       - name: smoke from outside
         run: |
-          code="$(curl -s -o /dev/null -w '%{http_code}' https://kb.hoandat.com/)"
-          [ "$code" = 200 ] || { echo "https://kb.hoandat.com/ -> $code" >&2; exit 1; }
-          health="$(curl -fsS https://kb.hoandat.com/healthz | tr -d '\r\n')"
-          [ "$health" = ok ] || { echo "healthz answered '$health'" >&2; exit 1; }
-          served="$(curl -fsS "https://kb.hoandat.com/RELEASE?v=$RELEASE_ID" | tr -d '\r\n')"
-          [ "$served" = "$RELEASE_ID" ] || { echo "origin serves '$served', expected $RELEASE_ID" >&2; exit 1; }
+          # kb.hoandat.com is Chat's share site now; this app still serves the offline migration page there.
+          code="$(curl -s -o /dev/null -w '%{http_code}' https://kb.hoandat.com/offline-migration.html)"
+          [ "$code" = 200 ] || { echo "https://kb.hoandat.com/offline-migration.html -> $code" >&2; exit 1; }
       - if: always()
         run: rm -f ~/.ssh/deploy_key
