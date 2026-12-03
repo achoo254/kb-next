@@ -1,5 +1,9 @@
 # Trình sửa Office (ranuts/document)
 
+> **Đã chuyển (03/12/2026):** trình sửa `kb-office` giờ do Chat quản lý: tài liệu `docs/kb-office.md`, script dựng và vá
+> `infra/kb-office/build-release.sh`, conf nginx `infra/kb-office/kb-office.hoandat.com.conf` trong repo `chat-next`.
+> Tệp này giữ lại làm lịch sử spike; đừng sửa ở đây.
+
 Kết quả spike bước 1 của phase 10, chạy ngày 05/11/2026: dựng ranuts/document, đo dung lượng tải đầu, thử lấy nội dung
 đã sửa từ iframe. Cả hai câu hỏi đều có câu trả lời là **được**: trang cha nạp file bằng bytes và nhận lại bytes của file
 đã sửa qua `postMessage`. Phase đi tiếp được. Chỗ host đã chốt là tên miền riêng (mục Tự host); cách Knowledge Base dùng
